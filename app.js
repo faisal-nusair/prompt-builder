@@ -252,7 +252,11 @@
     if (scratchScore > 0) {
       return "scratch";
     }
-    // 3. Animations / motion / transitions (never asks unrelated page-redesign questions!)
+    // 3. Realism upgrades (never ask trigger/button questions)
+    if (wantsRealism() && !isMovementMechanic()) {
+      return isGameProject() ? "gameMechanic" : "design";
+    }
+    // 4. Animations / motion / transitions (never asks unrelated page-redesign questions!)
     if (animScore > 0 && animScore >= designScore) {
       return "animation";
     }
@@ -462,12 +466,24 @@
   }
 
   /**
-   * Checks whether a question was already answered in the user's rough idea or preset/file,
-   * so the wizard skips redundant questions automatically.
+   * Detects passive / always-on / automatic features that don't need a manual trigger button
+   * (e.g., auto-save, day/night cycle, weather, grass, ambient wind, lighting, shadows, FPS counter, enemy AI).
+   */
+  function isPassiveOrAutoFeature(rawText) {
+    const text = (rawText || "").trim();
+    const lower = text.toLowerCase();
+    return /\b(auto|automatic|automatically|always[\s-]?on|passive|background|ambient|day[\s/-]?night|weather|rain|snow|wind|fog|sky|grass|foliage|trees|lighting|shadows|shaders|music|fps\s*counter|regen|regeneration|auto[\s-]?save|enemy\s*ai|ai\s*patrol|gravity|textures|graphics|environment)\b/i.test(lower) ||
+      /(تلقائي|تلقائياً|دائماً|في\s+الخلفية|طقس|مطر|رياح|ضباب|سماء|عشب|إضاءة|ظلال|موسيقى|حفظ\s+تلقائي|بيئة)/.test(text);
+  }
+
+  /**
+   * Checks whether a question was already answered or doesn't apply to the user's idea,
+   * so the wizard skips redundant or irrelevant trigger questions automatically.
    */
   function isQuestionAlreadyAnswered(q) {
     const idea = (state.idea || "").trim();
     const lower = idea.toLowerCase();
+    const taskType = state.taskType || detectTaskType(idea) || "feature";
 
     if (q.id === "gameEngine") {
       if (state.preset !== "auto") return true;
@@ -485,9 +501,21 @@
     }
 
     if (q.id === "gameButton") {
-      if (wantsRealism() && !isMovementMechanic()) return true;
+      // Never ask "which button triggers it" for realism/design changes or automatic/passive features
+      if (taskType === "design" || (wantsRealism() && !isMovementMechanic()) || (isPassiveOrAutoFeature(idea) && !isMovementMechanic())) {
+        return true;
+      }
       return /\b(spacebar|space\s*bar|space\s*key|press\s+\w+|hold\s+\w+|with\s+(?:shift|space|ctrl|alt|tab|e|f|q|r|w|a|s|d)|left\s*click|right\s*click|touch\s*button|joystick)\b/i.test(lower) ||
         /(زر\s+(?:المسافة|shift|space|القفز)|عند\s+الضغط\s+على\s+\S+)/i.test(idea);
+    }
+
+    if (q.id === "animTrigger") {
+      // Skip trigger question for realism/design or automatic/background animations
+      if (taskType === "design" || wantsRealism() || isPassiveOrAutoFeature(idea)) {
+        return true;
+      }
+      return /\b(on\s+scroll|when\s+scrolling|on\s+hover|on\s+click|on\s+tap|always|continuously|looping)\b/i.test(lower) ||
+        /(عند\s+التمرير|عند\s+الضغط|باستمرار|تلقائياً)/.test(idea);
     }
 
     return false;

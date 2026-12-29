@@ -197,16 +197,45 @@ body {
   overflow-x: hidden;
 }
 
-/* Full-Screen Animated Ambient Orbs (10 smaller orbs + scroll parallax + size/speed controls) */
+/* Full-Screen Animated Ambient Orbs (10 smaller orbs + scroll parallax + size/speed/color controls) */
 :root {
   --glow-duration: 8.5s;
   --orb-scale: 1;
   --orb-blur: 36px;
-  --glow-light-1: rgba(214, 178, 126, 0.78);
-  --glow-light-2: rgba(232, 200, 152, 0.74);
-  --glow-light-3: rgba(202, 166, 116, 0.7);
-  --glow-light-4: rgba(238, 214, 176, 0.76);
+  /* Default Cobalt Blue light-mode orbs */
+  --glow-light-1: rgba(96, 165, 250, 0.56);
+  --glow-light-2: rgba(147, 197, 253, 0.58);
+  --glow-light-3: rgba(59, 130, 246, 0.48);
+  --glow-light-4: rgba(191, 219, 254, 0.65);
   --card-glass: rgba(255, 255, 255, 0.84);
+}
+
+html[data-accent="emerald"] {
+  --glow-light-1: rgba(52, 211, 153, 0.55);
+  --glow-light-2: rgba(110, 231, 183, 0.58);
+  --glow-light-3: rgba(16, 185, 129, 0.48);
+  --glow-light-4: rgba(167, 243, 208, 0.65);
+}
+
+html[data-accent="violet"] {
+  --glow-light-1: rgba(167, 139, 250, 0.56);
+  --glow-light-2: rgba(196, 181, 253, 0.58);
+  --glow-light-3: rgba(139, 92, 246, 0.48);
+  --glow-light-4: rgba(221, 214, 254, 0.65);
+}
+
+html[data-accent="coral"] {
+  --glow-light-1: rgba(251, 146, 60, 0.56);
+  --glow-light-2: rgba(253, 186, 116, 0.58);
+  --glow-light-3: rgba(249, 115, 22, 0.48);
+  --glow-light-4: rgba(254, 215, 170, 0.65);
+}
+
+html[data-accent="mono"] {
+  --glow-light-1: rgba(214, 178, 126, 0.72);
+  --glow-light-2: rgba(232, 200, 152, 0.68);
+  --glow-light-3: rgba(202, 166, 116, 0.64);
+  --glow-light-4: rgba(238, 214, 176, 0.7);
 }
 
 html[data-theme="dark"] {

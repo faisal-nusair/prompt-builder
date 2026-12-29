@@ -160,6 +160,9 @@ window.PROMPT_BUILDER_DATA = {
       promptLangLabel: "Prompt language:",
       promptLangEn: "EN",
       promptLangAr: "AR",
+      promptLengthLabel: "Format:",
+      promptLengthShort: "Short",
+      promptLengthDetailed: "Detailed",
       copyBtn: "Copy Prompt",
       copiedBtn: "Copied!",
       editAnswersBtn: "Edit Answers",
@@ -231,9 +234,9 @@ window.PROMPT_BUILDER_DATA = {
             "Expose duration, easing, and scale as clean CSS custom properties and honor prefers-reduced-motion."
           ],
           gameMovement: [
-            "Model behavior with an explicit state machine (clean entry, active, and exit conditions) so movement states never conflict or lock the player.",
-            "Expose key tuning parameters at the top of the script/Inspector (speed, gravity scale, detection distance, duration, cooldown, exit impulse) for rapid playtesting.",
-            "Handle physics & collision edge cases: frame-rate independent delta-time, wall/surface layer masks, exit re-attach lockout so the player does not immediately re-stick, and zero wall/floor clipping."
+            "Model the mechanic with explicit movement states (clean entry, active, and exit conditions) so states never conflict or lock the player.",
+            "Expose key tuning parameters at the top of the script/Inspector (speed, force/impulse, duration, cooldown) for quick playtesting.",
+            "Use frame-rate independent delta-time physics and clean collision/ground checks so movement feels consistent at any FPS."
           ],
           gameGeneral: [
             "Separate gameplay state, input handling, and visual/audio feedback so mechanics stay modular and easy to extend.",
@@ -270,7 +273,25 @@ window.PROMPT_BUILDER_DATA = {
           bug: "bug fix",
           design: "design & UI update"
         },
-        details: "Technical Requirements",
+        details: "Requirements",
+        doNotChange: "Do Not Change",
+        howToTest: "How to Test",
+        defaultDoNotChange: {
+          scratch: "Keep v1 focused strictly on the listed requirements without adding unrequested features.",
+          animation: "Do not alter existing layout structure, click handlers, or text readability.",
+          gameMechanic: "Do not modify unrelated game scripts, UI, or other player systems.",
+          feature: "Do not modify or refactor unrelated features, layout, or existing code.",
+          bug: "Keep the fix minimal — do not rewrite unrelated logic or styling.",
+          design: "Do not change existing button functionality, logic, or text content."
+        },
+        defaultTests: {
+          scratch: "Open the project on desktop and mobile, run through the main flow, and verify zero console errors.",
+          animation: "Verify smooth 60fps motion without blocking clicks or causing horizontal overflow.",
+          gameMechanic: "Playtest the mechanic in-game to confirm smooth triggering, clean state reset, and zero runtime errors.",
+          feature: "Test the new feature on desktop and mobile and confirm zero console errors.",
+          bug: "Repeat the steps that caused the bug and confirm it now works cleanly with zero errors.",
+          design: "Check the updated area on both phone (390px) and desktop viewports with zero overflow."
+        },
         constraints: "Engineering Standards & Constraints",
         rulesByType: {
           scratch: [
@@ -470,6 +491,9 @@ window.PROMPT_BUILDER_DATA = {
       promptLangLabel: "لغة الأمر:",
       promptLangEn: "EN",
       promptLangAr: "عربي",
+      promptLengthLabel: "الطول:",
+      promptLengthShort: "مختصر",
+      promptLengthDetailed: "مفصّل",
       copyBtn: "نسخ الأمر",
       copiedBtn: "تم النسخ!",
       editAnswersBtn: "تعديل الإجابات",
@@ -541,9 +565,9 @@ window.PROMPT_BUILDER_DATA = {
             "اجعل السرعة والحجم والانسيابية في متغيرات CSS واضحة مع احترام prefers-reduced-motion."
           ],
           gameMovement: [
-            "صمّم الحركة باستخدام آلة حالة واضحة (شروط دخول ونشاط وخروج محددة) لمنع تعارض الحالات أو تعليق اللاعب.",
-            "ضع معاملات الضبط الأساسية في أعلى السكربت أو Inspector (السرعة، الجاذبية، مسافة الفحص، المدة، التهدئة، قوة الدفع) لتسهيل التجربة.",
-            "عالج الحالات الحدية للفيزياء والاصطدام: حركة مستقلة عن معدل الإطارات (delta-time)، فحص طبقات الجدران (Layer Masks)، ومنع إعادة الالتصاق الفوري بعد القفز، وبدون أي اختراق للجدران."
+            "صمّم الحركة باستخدام حالات واضحة (دخول، نشاط، خروج) لمنع تعارض الحالات أو تعليق اللاعب.",
+            "ضع معاملات الضبط الأساسية في أعلى السكربت أو Inspector (السرعة، القوة، المدة، التهدئة) لتسهيل التجربة.",
+            "استخدم فيزياء delta-time مستقلة عن معدل الإطارات وفحوصات اصطدام نظيفة لضمان ثبات الإحساس على أي FPS."
           ],
           gameGeneral: [
             "افصل حالة اللعب عن معالجة الإدخال والمؤثرات البصرية والصوتية للحفاظ على سهولة التطوير.",
@@ -580,7 +604,25 @@ window.PROMPT_BUILDER_DATA = {
           bug: "إصلاح خطأ برمجي",
           design: "تحديث تصميم وواجهة"
         },
-        details: "المتطلبات التقنية",
+        details: "المتطلبات",
+        doNotChange: "ما لا يجب تغييره",
+        howToTest: "كيف تختبر النتيجة",
+        defaultDoNotChange: {
+          scratch: "ركّز النسخة الأولى على المتطلبات المذكورة فقط دون إضافة ميزات غير مطلوبة.",
+          animation: "لا تعدّل هيكل الصفحة أو وظائف الأزرار أو وضوح النصوص الحالية.",
+          gameMechanic: "لا تعدّل سكربتات اللعبة أو الواجهة أو الأنظمة غير المرتبطة بهذه الآلية.",
+          feature: "لا تعدّل أو تعيد كتابة الميزات أو التنسيق أو الكود غير المرتبط.",
+          bug: "اجعل الإصلاح محدوداً ودقيقاً دون إعادة كتابة أجزاء غير مرتبطة.",
+          design: "لا تغيّر وظائف الأزرار أو المنطق البرمجي أو النصوص الحالية."
+        },
+        defaultTests: {
+          scratch: "افتح المشروع على الجوال والكمبيوتر وجرّب المسار الرئيسي وتأكد من عدم وجود أخطاء.",
+          animation: "تحقق من سلاسة الحركة (60fps) دون إعاقة النقر أو إحداث تمرير أفقي.",
+          gameMechanic: "جرّب الآلية داخل اللعبة وتأكد من التفعيل السلس وعودة الحالة بشكل صحيح بدون أخطاء.",
+          feature: "جرّب الميزة الجديدة على الجوال والكمبيوتر وتأكد من عدم وجود أخطاء في الكونسول.",
+          bug: "كرّر الخطوات التي كانت تسبب الخطأ وتأكد أنه تم إصلاحه بالكامل بدون أخطاء.",
+          design: "افحص الجزء المعدّل على شاشة الجوال (390px) والكمبيوتر بدون أي تمرير أفقي."
+        },
         constraints: "المعايير والقيود الهندسية",
         rulesByType: {
           scratch: [
@@ -859,92 +901,119 @@ window.PROMPT_BUILDER_DATA = {
       }
     ],
 
-    // 3. Specific Game Mechanic / Movement (ONLY gameplay & physics questions — zero random features or UI!)
+    // 3. Specific Game Mechanic / Movement — asks Engine, 2D/3D, Button (skips any already answered!)
     gameMechanic: [
       {
-        id: "gameTrigger",
+        id: "gameEngine",
         optional: false,
-        multi: true,
+        multi: false,
         en: {
-          question: "How should the player trigger and control this mechanic?",
-          hint: "Pick the exact input & activation rules for this mechanic.",
-          placeholder: "e.g., Auto-attach when airborne next to a wall; press Space to wall-jump off.",
-          promptLabel: "Input Trigger & Activation Rules",
+          question: "Which game engine are you using?",
+          hint: "Pick your engine so the prompt uses its exact API and physics conventions.",
+          placeholder: "e.g., Unreal Engine 5, GameMaker, or Phaser.",
+          promptLabel: "Game Engine",
           choices: [
-            { id: "autoDetect", label: "Automatically on wall / surface / target contact", tech: "Activate automatically via raycast or collision detection when the player meets the surface or condition" },
-            { id: "keyPress", label: "Dedicated button / key press (e.g. Shift, Space, E)", tech: "Bind to a dedicated input action with input buffering for crisp activation" },
-            { id: "holdRelease", label: "Hold to sustain, release to cancel", tech: "Maintain the active state while input is held and transition cleanly back to normal movement on release" },
-            { id: "touchSupport", label: "Support both keyboard/gamepad & mobile touch", tech: "Abstract input behind a unified action handler supporting keyboard, gamepad, and mobile touch controls" }
+            { id: "unity", label: "Unity (C#)", tech: "Target Unity (C# MonoBehaviour)" },
+            { id: "godot", label: "Godot (GDScript)", tech: "Target Godot 4 (typed GDScript)" },
+            { id: "roblox", label: "Roblox (Lua)", tech: "Target Roblox Studio (Luau LocalScript / Server Script)" },
+            { id: "html5", label: "HTML5 / JavaScript Canvas", tech: "Target HTML5 Canvas / JavaScript game loop" },
+            { id: "unreal", label: "Unreal Engine", tech: "Target Unreal Engine (Blueprint / C++ CharacterMovement)" }
           ]
         },
         ar: {
-          question: "كيف يجب أن يُفعّل اللاعب هذه الآلية ويتحكم بها؟",
-          hint: "اختر قواعد الإدخال والتفعيل الدقيقة لهذه الآلية.",
-          placeholder: "مثال: تلتصق تلقائياً عند القفز بجانب جدار، والضغط على مسافة يقفز من الجدار.",
-          promptLabel: "طريقة التفعيل وقواعد التحكم",
+          question: "ما محرك الألعاب الذي تستخدمه؟",
+          hint: "اختر المحرك ليستخدم الأمر نفس الأوامر والفيزياء الخاصة به.",
+          placeholder: "مثال: Unreal Engine 5 أو GameMaker.",
+          promptLabel: "محرك الألعاب",
           choices: [
-            { id: "autoDetect", label: "تلقائياً عند ملامسة الجدار أو السطح أو الهدف", tech: "تفعيل الحالة تلقائياً عبر فحص الأشعة (Raycast) أو الاصطدام عند تحقق الشرط" },
-            { id: "keyPress", label: "بزر مخصص (مثل Shift أو Space أو E)", tech: "ربط الآلية بمدخل زر مخصص مع تخزين مؤقت للإدخال (Input Buffering) لاستجابة فورية" },
-            { id: "holdRelease", label: "الضغط المستمر للاستمرار والإفلات للإلغاء", tech: "إبقاء الحالة نشطة أثناء الاستمرار بالضغط والعودة السلسة للحركة العادية عند الإفلات" },
-            { id: "touchSupport", label: "دعم لوحة المفاتيح ويد التحكم ولمس الجوال", tech: "فصل منطق الإدخال لدعم لوحة المفاتيح ويد التحكم وأزرار اللمس على الجوال" }
+            { id: "unity", label: "Unity (C#)", tech: "استهداف محرك Unity بلغة C# (MonoBehaviour)" },
+            { id: "godot", label: "Godot (GDScript)", tech: "استهداف محرك Godot 4 بلغة GDScript" },
+            { id: "roblox", label: "Roblox (Lua)", tech: "استهداف Roblox Studio بلغة Luau" },
+            { id: "html5", label: "HTML5 / JavaScript Canvas", tech: "استهداف لعبة HTML5 Canvas بلغة JavaScript" },
+            { id: "unreal", label: "Unreal Engine", tech: "استهداف Unreal Engine" }
           ]
         }
       },
       {
-        id: "gameFeel",
+        id: "gameDimension",
         optional: false,
-        multi: true,
+        multi: false,
         en: {
-          question: "What physics feel & tunable parameters should be included?",
-          hint: "Pick what makes this mechanic feel crisp and easy to tune.",
-          placeholder: "e.g., Reduced gravity while wall running, 1.5s max duration, slight camera tilt.",
-          promptLabel: "Physics Feel & Tunable Parameters",
+          question: "Is your game 2D or 3D?",
+          hint: "This ensures the prompt uses the right physics and movement axes (2D vs 3D).",
+          placeholder: "e.g., 2.5D side-scroller.",
+          promptLabel: "Dimension",
           choices: [
-            { id: "momentum", label: "Preserve momentum + tunable speed & gravity", tech: "Preserve entry velocity/momentum and expose tunable speed, gravity scale, and impulse parameters" },
-            { id: "cooldown", label: "Max duration, cooldown & ground reset", tech: "Enforce configurable max duration, exit re-attach lockout, and cooldown reset on ground contact" },
-            { id: "cameraJuice", label: "Subtle camera tilt, FOV boost, or feedback cues", tech: "Add subtle camera tilt/FOV interpolation and optional audio/particle hooks for tactile game feel" },
-            { id: "coyote", label: "Coyote time & input buffering for forgiving feel", tech: "Include configurable coyote time and input buffering windows so timing feels responsive" }
+            { id: "2d", label: "2D", tech: "2D physics and movement (X/Y axes)" },
+            { id: "3d", label: "3D", tech: "3D physics and movement (X/Y/Z axes)" }
           ]
         },
         ar: {
-          question: "ما الإحساس الفيزيائي والمعاملات القابلة للضبط التي تريدها؟",
-          hint: "اختر ما يجعل الحركة ممتعة وسهلة التعديل لاحقاً.",
-          placeholder: "مثال: جاذبية مخفضة أثناء الجري على الجدار، مدة قصوى 1.5 ثانية، وإمالة خفيفة للكاميرا.",
-          promptLabel: "الإحساس الفيزيائي والمعاملات القابلة للضبط",
+          question: "هل لعبتك ثنائية الأبعاد (2D) أم ثلاثية الأبعاد (3D)؟",
+          hint: "يحدد هذا الفيزياء ومحاور الحركة الصحيحة (2D أو 3D).",
+          placeholder: "مثال: 2.5D.",
+          promptLabel: "الأبعاد",
           choices: [
-            { id: "momentum", label: "الحفاظ على الزخم + سرعة وجاذبية قابلة للتعديل", tech: "الحفاظ على سرعة وزخم اللاعب مع إتاحة ضبط السرعة والجاذبية وقوة الدفع بسهولة" },
-            { id: "cooldown", label: "مدة قصوى ووقت تهدئة وإعادة ضبط عند الهبوط", tech: "تحديد مدة قصوى ومنع إعادة الالتصاق الفوري وإعادة ضبط المؤقت عند ملامسة الأرض" },
-            { id: "cameraJuice", label: "إمالة خفيفة للكاميرا أو مؤثرات إحساس باللعب", tech: "إضافة إمالة سلسة للكاميرا أو تغيير خفيف في زاوية الرؤية ومؤثرات تفاعلية" },
-            { id: "coyote", label: "توقيت مرن (Coyote Time) واستجابة فورية للضغط", tech: "إضافة نافذة تسامح زمنية (Coyote Time) وتخزين مؤقت للضغط لتحسين دقة التحكم" }
+            { id: "2d", label: "ثنائية الأبعاد (2D)", tech: "فيزياء وحركة ثنائية الأبعاد (2D)" },
+            { id: "3d", label: "ثلاثية الأبعاد (3D)", tech: "فيزياء وحركة ثلاثية الأبعاد (3D)" }
+          ]
+        }
+      },
+      {
+        id: "gameButton",
+        optional: false,
+        multi: false,
+        en: {
+          question: "Which button or input triggers it?",
+          hint: "Pick the exact key/button or type your own.",
+          placeholder: "e.g., Press Space twice, or hold Left Shift near a wall.",
+          promptLabel: "Input Trigger",
+          choices: [
+            { id: "space", label: "Spacebar", tech: "Trigger with the Spacebar jump/action input" },
+            { id: "shift", label: "Shift key", tech: "Trigger with the Shift key input" },
+            { id: "eKey", label: "E or F key", tech: "Trigger with the E/F interact key" },
+            { id: "autoContact", label: "Automatic on contact (e.g. touching a wall)", tech: "Trigger automatically on surface/wall contact" },
+            { id: "touch", label: "Mobile touch button", tech: "Trigger with an on-screen mobile touch button" }
+          ]
+        },
+        ar: {
+          question: "ما الزر أو الإدخال الذي يُفعّل هذه الحركة؟",
+          hint: "اختر الزر المحدد أو اكتب اختيارك.",
+          placeholder: "مثال: الضغط على مسافة مرتين، أو الاستمرار بالضغط على Shift.",
+          promptLabel: "زر التفعيل",
+          choices: [
+            { id: "space", label: "زر المسافة (Space)", tech: "التفعيل عبر زر المسافة (Spacebar)" },
+            { id: "shift", label: "زر Shift", tech: "التفعيل عبر زر Shift" },
+            { id: "eKey", label: "زر E أو F", tech: "التفعيل عبر زر E أو F" },
+            { id: "autoContact", label: "تلقائياً عند الملامسة (مثل لمس الجدار)", tech: "التفعيل تلقائياً عند ملامسة السطح أو الجدار" },
+            { id: "touch", label: "زر لمس على الجوال", tech: "التفعيل عبر زر لمس على شاشة الجوال" }
           ]
         }
       },
       {
         id: "done",
-        optional: false,
+        optional: true,
         multi: true,
         en: {
-          question: "Which edge cases & in-game tests must pass?",
-          hint: "Prevent the classic game-dev bugs before they happen.",
-          placeholder: "e.g., Player can chain wall runs across 2 walls without clipping or sticking.",
-          promptLabel: "Edge Cases & Playtest Criteria",
+          question: "How will you test that it works cleanly? (Optional)",
+          hint: "Pick only the checks that fit your mechanic, or Skip.",
+          placeholder: "e.g., Player can double jump once in midair and resets only after landing.",
+          promptLabel: "How to Test",
           choices: [
-            { id: "noClip", label: "No clipping through walls/floors or getting stuck", tech: "Verify collision boundaries prevent wall/floor clipping and never leave the player stuck in a locked state" },
-            { id: "fpsIndep", label: "Identical speed & physics at any frame rate (FPS)", tech: "Keep movement and physics frame-rate independent using delta-time" },
-            { id: "cleanReset", label: "Clean exit back to normal idle / run / jump", tech: "Ensure state machine transitions cleanly back to grounded/airborne movement on exit or landing" },
-            { id: "zeroErrors", label: "Zero null-reference or engine runtime errors", tech: "Guard all component/raycast references so it runs with zero engine warnings or exceptions" }
+            { id: "cleanReset", label: "Resets cleanly when landing on the ground", tech: "Verify the mechanic resets cleanly upon landing on the ground" },
+            { id: "fpsIndep", label: "Feels identical at any frame rate (delta-time)", tech: "Verify frame-rate independent feel using delta-time physics" },
+            { id: "zeroErrors", label: "Zero console or runtime errors", tech: "Verify zero null-reference or engine runtime errors" }
           ]
         },
         ar: {
-          question: "ما الحالات الحدية واختبارات اللعب التي يجب أن تنجح؟",
-          hint: "امنع أخطاء الألعاب الشائعة قبل حدوثها.",
-          placeholder: "مثال: يستطيع اللاعب الانتقال بين جدارين بسلاسة دون اختراق أو تعليق.",
-          promptLabel: "الحالات الحدية ومعايير الاختبار",
+          question: "كيف ستختبر أنها تعمل بسلاسة؟ (اختياري)",
+          hint: "اختر الاختبارات المناسبة لآليتك فقط، أو اضغط تخطي.",
+          placeholder: "مثال: يقفز اللاعب قفزة ثانية واحدة في الهواء ويعيد الضبط عند الهبوط.",
+          promptLabel: "معيار الاختبار",
           choices: [
-            { id: "noClip", label: "بدون اختراق للجدران/الأرضية أو تعليق اللاعب", tech: "التحقق من حدود الاصطدام لمنع اختراق الجدران أو بقاء اللاعب عالقاً" },
-            { id: "fpsIndep", label: "نفس السرعة والفيزياء على أي معدل إطارات (FPS)", tech: "ثبات سرعة الحركة والفيزياء عبر مختلف معدلات الإطارات باستخدام delta-time" },
-            { id: "cleanReset", label: "عودة سلسة للمشي والقفز العادي بعد الانتهاء", tech: "انتقال نظيف لآلة الحالة نحو الحركة العادية عند الهبوط أو الإلغاء" },
-            { id: "zeroErrors", label: "بدون أي أخطاء تشغيل في المحرك", tech: "حماية جميع المراجع والفحوصات للعمل بدون أي أخطاء أو تحذيرات في المحرك" }
+            { id: "cleanReset", label: "يُعاد ضبطها بشكل صحيح عند الهبوط على الأرض", tech: "التحقق من إعادة ضبط الحالة بشكل نظيف فور الهبوط على الأرض" },
+            { id: "fpsIndep", label: "نفس الإحساس على أي معدل إطارات (delta-time)", tech: "التحقق من ثبات الفيزياء عبر delta-time على أي معدل إطارات" },
+            { id: "zeroErrors", label: "بدون أي أخطاء تشغيل في المحرك", tech: "التحقق من عدم ظهور أي أخطاء وقت التشغيل في المحرك" }
           ]
         }
       }
@@ -1441,10 +1510,11 @@ window.PROMPT_BUILDER_DATA = {
       [/\bremembers?\s+(?:the\s+)?(?:choice|setting|it)\b/gi, "persist the user preference via localStorage"],
       [/\bbigger\s+buttons\b/gi, "larger interactive controls (minimum 44px touch targets)"],
 
-      // Game-dev upgrades
-      [/\bwall[\s-]?running\b|\bwall[\s-]?run\b/gi, "a wall-running movement state with lateral wall raycast/collision detection, reduced wall gravity, and directional wall-jump impulse"],
-      [/\b(?:a\s+)?double\s+jump\b/gi, "two-stage airborne jump mechanic with jump-count state reset on ground collision"],
-      [/\b(?:a\s+)?dash(?:ing)?\b/gi, "a directional burst-velocity dash state with configurable duration and cooldown"],
+      // Game-dev upgrades (strictly matched to each specific mechanic — zero cross-feature leakage)
+      [/\bwall[\s-]?climbing\b|\bwall[\s-]?climb\b/gi, "a wall-climbing movement state with climbable-wall detection, vertical climb velocity, and clean dismount"],
+      [/\bwall[\s-]?running\b|\bwall[\s-]?run\b/gi, "a wall-running movement state with lateral wall detection, reduced wall gravity, and wall-jump exit impulse"],
+      [/\b(?:a\s+)?double\s+jump\b/gi, "a double-jump mechanic that allows one extra midair jump and resets when touching the ground"],
+      [/\b(?:a\s+)?dash(?:ing)?\b/gi, "a directional burst-velocity dash with configurable duration and cooldown"],
       [/\bslid(?:e|ing)\b/gi, "a momentum-preserving crouch-slide movement state with friction decay"],
       [/\bplayer\s+jump\b/gi, "the player controller's vertical jump impulse and gravity curve"],
       [/\bcollecting\s+coins\b/gi, "triggering coin pickup collision detection"],

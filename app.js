@@ -206,17 +206,19 @@
   // =========================================================================
 
   /**
-   * Automatically detects whether the user's description is a:
-   *  - "bug" (Bug Fix)
-   *  - "design" (Design Change)
-   *  - "feature" (New Feature)
+   * Automatically detects the user's exact intent so questions match their idea (never random!):
+   *  - "bug"          (Bug Fix)
+   *  - "scratch"      (Building a brand-new app, website, or game from 0)
+   *  - "animation"    (Animations, motion, transitions, floating orbs, parallax)
+   *  - "gameMechanic" (Adding a specific gameplay/movement mechanic like wall running, dashing)
+   *  - "design"       (Visual, color, typography, or layout change)
+   *  - "feature"      (Adding a specific feature to an existing app/site)
    */
   function detectTaskType(rawText) {
     const text = (rawText || "").trim();
     if (!text) return "";
 
     const lower = text.toLowerCase();
-    const scores = { bug: 0, design: 0, feature: 0 };
 
     function scoreList(list, weight) {
       let total = 0;
@@ -232,17 +234,34 @@
       return total;
     }
 
-    // Bug signals get slightly higher weight so "add a fix for broken login" is caught as a bug
-    scores.bug = scoreList(DATA.classifier.bug, 2.2);
-    scores.design = scoreList(DATA.classifier.design, 1.5);
-    scores.feature = scoreList(DATA.classifier.feature, 1.4);
+    const bugScore = scoreList(DATA.classifier.bug, 2.4);
+    const scratchScore = scoreList(DATA.classifier.scratch, 3.0);
+    const animScore = scoreList(DATA.classifier.animation, 2.3);
+    const designScore = scoreList(DATA.classifier.design, 1.5);
+    const featureScore = scoreList(DATA.classifier.feature, 1.4);
+    const gameScore = scoreList(DATA.classifier.gameKeywords, 1.8);
 
-    if (scores.bug > 0 && scores.bug >= scores.design && scores.bug >= scores.feature) {
+    // 1. Bug fixes take top priority when broken/crash/error is described
+    if (bugScore > 0 && bugScore >= scratchScore && bugScore >= animScore && bugScore >= designScore) {
       return "bug";
     }
-    if (scores.design > 0 && scores.design > scores.feature) {
+    // 2. Building an entire app/website/game from scratch (ONLY flow that asks "what features to include")
+    if (scratchScore > 0) {
+      return "scratch";
+    }
+    // 3. Animations / motion / transitions (never asks unrelated page-redesign questions!)
+    if (animScore > 0 && animScore >= designScore) {
+      return "animation";
+    }
+    // 4. Specific gameplay/movement mechanic (wall running, dashing, jumping, combat)
+    if (gameScore > 0 && designScore < gameScore) {
+      return "gameMechanic";
+    }
+    // 5. Pure design / visual / layout change
+    if (designScore > 0 && designScore > featureScore) {
       return "design";
     }
+    // 6. Specific feature on an existing app/site
     return "feature";
   }
 
@@ -438,20 +457,11 @@
   }
 
   /**
-   * Returns the active question list for the current task type, automatically
-   * filtering out UI/design questions for pure gameplay game mechanics (like wall running).
+   * Returns the exact intent-matched question list for the user's idea.
    */
   function getActiveQuestions(taskTypeOverride) {
     const taskType = taskTypeOverride || state.taskType || detectTaskType(state.idea) || "feature";
-    const all = DATA.questions[taskType] || [];
-    const gameMode = isGameProject();
-    const includeUi = wantsUiQuestions();
-
-    return all.filter(function (q) {
-      if (q.uiOnly && gameMode && !includeUi) return false;
-      if (q.gameGameplayOnly && (!gameMode || includeUi)) return false;
-      return true;
-    });
+    return DATA.questions[taskType] || DATA.questions.feature;
   }
 
   /**
@@ -868,13 +878,17 @@
       lines.push("");
     }
 
-    // Architecture & Edge Cases tailored to the exact domain (Game Movement, Game General, Bug, Design, Web)
+    // Architecture & Edge Cases tailored to the exact intent (Scratch, Animation, Game Movement, Game, Bug, Design, Web)
     let archKey = "webFeature";
-    if (taskType === "bug") {
+    if (taskType === "scratch") {
+      archKey = "scratch";
+    } else if (taskType === "animation") {
+      archKey = "animation";
+    } else if (taskType === "bug") {
       archKey = "bug";
     } else if (taskType === "design") {
       archKey = "design";
-    } else if (gameContext) {
+    } else if (taskType === "gameMechanic" || gameContext) {
       archKey = isMovementMechanic() ? "gameMovement" : "gameGeneral";
     }
     const archItems = p.architectureByContext[archKey] || p.architectureByContext.webFeature;
@@ -891,12 +905,9 @@
     });
     lines.push("");
 
-    // Engineering Standards tailored to the auto-detected task type & game vs web context
+    // Engineering Standards tailored to the exact detected intent
     lines.push("## " + p.constraints);
-    const isPureGameFeature = taskType === "feature" && gameContext && !wantsUiQuestions();
-    const rules = isPureGameFeature
-      ? (p.rulesByType.gameFeature || p.rulesByType.feature)
-      : (p.rulesByType[taskType] || p.rulesByType.feature);
+    const rules = p.rulesByType[taskType] || p.rulesByType.feature;
     rules.forEach(function (rule) {
       lines.push("- " + rule);
     });

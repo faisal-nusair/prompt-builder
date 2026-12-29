@@ -278,7 +278,9 @@
     if (state.preset === "web") {
       return false;
     }
-    if (state.gameFile) return true;
+    if (state.gameFile && /\.(cs|gd|tscn|lua|unity|glsl|hlsl)$/i.test(state.gameFile.name)) {
+      return true;
+    }
     const answerTexts = Object.values(state.answers).map(function (a) {
       return a && a.customText ? a.customText : "";
     });

@@ -201,41 +201,42 @@ body {
 :root {
   --glow-duration: 8.5s;
   --orb-scale: 1;
-  --orb-blur: 36px;
-  /* Default Cobalt Blue light-mode orbs */
-  --glow-light-1: rgba(96, 165, 250, 0.56);
-  --glow-light-2: rgba(147, 197, 253, 0.58);
-  --glow-light-3: rgba(59, 130, 246, 0.48);
-  --glow-light-4: rgba(191, 219, 254, 0.65);
+  --orb-blur: 28px;
+  /* Default Cobalt Blue light-mode orbs (bright crisp cobalt on white) */
+  --glow-light-1: radial-gradient(circle, rgba(59, 130, 246, 0.62) 0%, rgba(96, 165, 250, 0.28) 46%, transparent 72%);
+  --glow-light-2: radial-gradient(circle, rgba(96, 165, 250, 0.64) 0%, rgba(147, 197, 253, 0.3) 48%, transparent 72%);
+  --glow-light-3: radial-gradient(circle, rgba(37, 99, 235, 0.56) 0%, rgba(96, 165, 250, 0.24) 45%, transparent 72%);
+  --glow-light-4: radial-gradient(circle, rgba(56, 189, 248, 0.54) 0%, rgba(147, 197, 253, 0.26) 46%, transparent 72%);
   --card-glass: rgba(255, 255, 255, 0.84);
 }
 
 html[data-accent="emerald"] {
-  --glow-light-1: rgba(52, 211, 153, 0.55);
-  --glow-light-2: rgba(110, 231, 183, 0.58);
-  --glow-light-3: rgba(16, 185, 129, 0.48);
-  --glow-light-4: rgba(167, 243, 208, 0.65);
+  --glow-light-1: radial-gradient(circle, rgba(16, 185, 129, 0.6) 0%, rgba(52, 211, 153, 0.28) 46%, transparent 72%);
+  --glow-light-2: radial-gradient(circle, rgba(52, 211, 153, 0.62) 0%, rgba(110, 231, 183, 0.28) 48%, transparent 72%);
+  --glow-light-3: radial-gradient(circle, rgba(5, 150, 105, 0.54) 0%, rgba(52, 211, 153, 0.24) 45%, transparent 72%);
+  --glow-light-4: radial-gradient(circle, rgba(45, 212, 191, 0.55) 0%, rgba(153, 246, 228, 0.26) 46%, transparent 72%);
 }
 
 html[data-accent="violet"] {
-  --glow-light-1: rgba(167, 139, 250, 0.56);
-  --glow-light-2: rgba(196, 181, 253, 0.58);
-  --glow-light-3: rgba(139, 92, 246, 0.48);
-  --glow-light-4: rgba(221, 214, 254, 0.65);
+  --glow-light-1: radial-gradient(circle, rgba(139, 92, 246, 0.6) 0%, rgba(167, 139, 250, 0.28) 46%, transparent 72%);
+  --glow-light-2: radial-gradient(circle, rgba(167, 139, 250, 0.62) 0%, rgba(196, 181, 253, 0.3) 48%, transparent 72%);
+  --glow-light-3: radial-gradient(circle, rgba(124, 58, 237, 0.54) 0%, rgba(167, 139, 250, 0.24) 45%, transparent 72%);
+  --glow-light-4: radial-gradient(circle, rgba(192, 132, 252, 0.56) 0%, rgba(216, 180, 254, 0.26) 46%, transparent 72%);
 }
 
 html[data-accent="coral"] {
-  --glow-light-1: rgba(251, 146, 60, 0.56);
-  --glow-light-2: rgba(253, 186, 116, 0.58);
-  --glow-light-3: rgba(249, 115, 22, 0.48);
-  --glow-light-4: rgba(254, 215, 170, 0.65);
+  --glow-light-1: radial-gradient(circle, rgba(249, 115, 22, 0.6) 0%, rgba(251, 146, 60, 0.28) 46%, transparent 72%);
+  --glow-light-2: radial-gradient(circle, rgba(251, 146, 60, 0.62) 0%, rgba(253, 186, 116, 0.3) 48%, transparent 72%);
+  --glow-light-3: radial-gradient(circle, rgba(234, 88, 12, 0.54) 0%, rgba(251, 146, 60, 0.24) 45%, transparent 72%);
+  --glow-light-4: radial-gradient(circle, rgba(251, 113, 133, 0.5) 0%, rgba(253, 186, 116, 0.26) 46%, transparent 72%);
 }
 
+/* Crisp obsidian / ink-wash Black orbs in Light Mode */
 html[data-accent="mono"] {
-  --glow-light-1: rgba(214, 178, 126, 0.72);
-  --glow-light-2: rgba(232, 200, 152, 0.68);
-  --glow-light-3: rgba(202, 166, 116, 0.64);
-  --glow-light-4: rgba(238, 214, 176, 0.7);
+  --glow-light-1: radial-gradient(circle, rgba(15, 23, 42, 0.42) 0%, rgba(24, 24, 27, 0.18) 44%, transparent 70%);
+  --glow-light-2: radial-gradient(circle, rgba(24, 24, 27, 0.36) 0%, rgba(39, 39, 42, 0.14) 46%, transparent 70%);
+  --glow-light-3: radial-gradient(circle, rgba(9, 9, 11, 0.46) 0%, rgba(24, 24, 27, 0.18) 42%, transparent 68%);
+  --glow-light-4: radial-gradient(circle, rgba(39, 39, 42, 0.32) 0%, rgba(63, 63, 70, 0.12) 46%, transparent 70%);
 }
 
 html[data-theme="dark"] {
@@ -256,22 +257,22 @@ html[data-motion="fast"] {
 
 html[data-orb-size="tiny"] {
   --orb-scale: 0.45;
-  --orb-blur: 20px;
+  --orb-blur: 14px;
 }
 
 html[data-orb-size="small"] {
   --orb-scale: 0.72;
-  --orb-blur: 28px;
+  --orb-blur: 20px;
 }
 
 html[data-orb-size="medium"] {
   --orb-scale: 1;
-  --orb-blur: 36px;
+  --orb-blur: 28px;
 }
 
 html[data-orb-size="large"] {
   --orb-scale: 1.42;
-  --orb-blur: 50px;
+  --orb-blur: 40px;
 }
 
 .ambient-bg {
@@ -296,7 +297,13 @@ html[data-orb-size="large"] {
   border-radius: 50%;
   filter: blur(var(--orb-blur));
   will-change: transform;
-  transition: background 0.35s ease, width 0.25s ease, height 0.25s ease, filter 0.25s ease;
+  transition: background 0.35s ease, width 0.25s ease, height 0.25s ease, filter 0.25s ease, opacity 0.35s ease;
+}
+
+/* Give Light Mode black/mono orbs a clean architectural ink-wash look */
+html:not([data-theme="dark"])[data-accent="mono"] .ambient-orb {
+  mix-blend-mode: multiply;
+  filter: blur(calc(var(--orb-blur) * 0.78));
 }
 
 /* 10 smaller, lively orbs distributed across the whole viewport */
@@ -305,7 +312,7 @@ html[data-orb-size="large"] {
   height: calc(210px * var(--orb-scale));
   top: 4%;
   inset-inline-start: 4%;
-  background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
+  background: var(--glow-light-1);
   animation: orbSweep1 var(--glow-duration) ease-in-out infinite alternate;
 }
 
@@ -314,7 +321,7 @@ html[data-orb-size="large"] {
   height: calc(185px * var(--orb-scale));
   top: 6%;
   inset-inline-end: 6%;
-  background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
+  background: var(--glow-light-2);
   animation: orbSweep2 calc(var(--glow-duration) * 1.12) ease-in-out infinite alternate;
 }
 
@@ -323,7 +330,7 @@ html[data-orb-size="large"] {
   height: calc(160px * var(--orb-scale));
   top: 28%;
   inset-inline-start: 22%;
-  background: radial-gradient(circle, var(--glow-light-3) 0%, transparent 70%);
+  background: var(--glow-light-3);
   animation: orbSweep3 calc(var(--glow-duration) * 0.92) ease-in-out infinite alternate;
 }
 
@@ -332,7 +339,7 @@ html[data-orb-size="large"] {
   height: calc(195px * var(--orb-scale));
   top: 32%;
   inset-inline-end: 18%;
-  background: radial-gradient(circle, var(--glow-light-4) 0%, transparent 70%);
+  background: var(--glow-light-4);
   animation: orbSweep4 calc(var(--glow-duration) * 1.18) ease-in-out infinite alternate;
 }
 
@@ -341,7 +348,7 @@ html[data-orb-size="large"] {
   height: calc(150px * var(--orb-scale));
   top: 52%;
   inset-inline-start: 6%;
-  background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
+  background: var(--glow-light-2);
   animation: orbSweep2 calc(var(--glow-duration) * 1.05) ease-in-out infinite alternate-reverse;
 }
 
@@ -350,7 +357,7 @@ html[data-orb-size="large"] {
   height: calc(175px * var(--orb-scale));
   top: 56%;
   inset-inline-end: 8%;
-  background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
+  background: var(--glow-light-1);
   animation: orbSweep1 calc(var(--glow-duration) * 1.26) ease-in-out infinite alternate-reverse;
 }
 
@@ -359,7 +366,7 @@ html[data-orb-size="large"] {
   height: calc(140px * var(--orb-scale));
   top: 44%;
   inset-inline-start: 46%;
-  background: radial-gradient(circle, var(--glow-light-3) 0%, transparent 70%);
+  background: var(--glow-light-3);
   animation: orbSweep4 calc(var(--glow-duration) * 0.88) ease-in-out infinite alternate;
 }
 
@@ -368,7 +375,7 @@ html[data-orb-size="large"] {
   height: calc(200px * var(--orb-scale));
   bottom: 8%;
   inset-inline-start: 14%;
-  background: radial-gradient(circle, var(--glow-light-4) 0%, transparent 70%);
+  background: var(--glow-light-4);
   animation: orbSweep3 calc(var(--glow-duration) * 1.15) ease-in-out infinite alternate-reverse;
 }
 
@@ -377,7 +384,7 @@ html[data-orb-size="large"] {
   height: calc(165px * var(--orb-scale));
   bottom: 10%;
   inset-inline-end: 16%;
-  background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
+  background: var(--glow-light-1);
   animation: orbSweep2 calc(var(--glow-duration) * 0.96) ease-in-out infinite alternate;
 }
 
@@ -386,7 +393,7 @@ html[data-orb-size="large"] {
   height: calc(130px * var(--orb-scale));
   top: 16%;
   inset-inline-start: 48%;
-  background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
+  background: var(--glow-light-2);
   animation: orbSweep1 calc(var(--glow-duration) * 1.08) ease-in-out infinite alternate;
 }
 
@@ -396,15 +403,31 @@ html[data-theme="dark"] .ambient-orb {
   opacity: 0.42;
 }
 
+/* Dark Blue orbs ONLY in Dark Mode when Blue accent is active */
+html[data-theme="dark"][data-accent="blue"] .ambient-orb,
+html[data-theme="dark"]:not([data-accent]) .ambient-orb {
+  background: radial-gradient(circle, #1e40af 0%, #172554 48%, transparent 72%);
+  opacity: 0.65;
+}
+
+html[data-theme="dark"][data-accent="blue"] .ambient-orb--3,
+html[data-theme="dark"][data-accent="blue"] .ambient-orb--5,
+html[data-theme="dark"][data-accent="blue"] .ambient-orb--7,
+html[data-theme="dark"][data-accent="blue"] .ambient-orb--10 {
+  background: radial-gradient(circle, #1d4ed8 0%, #1e3a8a 46%, transparent 72%);
+  opacity: 0.52;
+}
+
 html[data-theme="dark"] .ambient-orb--3,
 html[data-theme="dark"] .ambient-orb--5,
 html[data-theme="dark"] .ambient-orb--7,
 html[data-theme="dark"] .ambient-orb--10 {
-  opacity: 0.32;
+  opacity: 0.34;
 }
 
 html[data-theme="dark"][data-accent="mono"] .ambient-orb {
-  opacity: 0.18;
+  background: radial-gradient(circle, rgba(244, 244, 245, 0.42) 0%, rgba(161, 161, 170, 0.16) 46%, transparent 70%);
+  opacity: 0.36;
 }
 
 html[data-motion="off"] .ambient-bg {

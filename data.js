@@ -115,11 +115,23 @@ window.PROMPT_BUILDER_DATA = {
       startBtn: "Start Questions",
       validationNeedIdea: "Please describe what you want to do first.",
 
-      // Task types
+      // Task types (auto-detected intents)
       types: {
+        scratch: {
+          title: "New Project (From Scratch)",
+          desc: "Build a brand new app, website, or game from zero."
+        },
+        animation: {
+          title: "Animation & Motion",
+          desc: "Add smooth movement, transitions, or animated effects."
+        },
+        gameMechanic: {
+          title: "Game Mechanic",
+          desc: "Add or tune a specific gameplay or movement mechanic."
+        },
         feature: {
           title: "New Feature",
-          desc: "Add something new that doesn't exist yet."
+          desc: "Add a specific feature to an existing project."
         },
         bug: {
           title: "Bug Fix",
@@ -175,6 +187,9 @@ window.PROMPT_BUILDER_DATA = {
       // Generated technical prompt section headings & templates
       prompt: {
         titles: {
+          scratch: "Engineering Task Specification — New Project From Scratch",
+          animation: "Engineering Task Specification — Animation & Motion System",
+          gameMechanic: "Engineering Task Specification — Gameplay Mechanic Implementation",
           feature: "Engineering Task Specification — Feature Implementation",
           bug: "Engineering Task Specification — Bug Investigation & Fix",
           design: "Engineering Task Specification — UI/UX & Visual Refinement"
@@ -183,6 +198,9 @@ window.PROMPT_BUILDER_DATA = {
         roleWeb: "Act as a senior frontend and software engineer. Deliver a clean, maintainable implementation for the following {taskType}.",
         objective: "Technical Objective",
         objectiveLead: {
+          scratch: "Architect and build the complete initial version (v1) from scratch: {summary}",
+          animation: "Engineer a smooth, 60fps animation and motion system: {summary}",
+          gameMechanic: "Architect and implement the requested gameplay mechanic with responsive game feel: {summary}",
           feature: "Architect and implement the requested functionality: {summary}",
           bug: "Diagnose the root cause and ship a targeted fix for the reported defect: {summary}",
           design: "Execute a focused UI/UX and visual polish pass: {summary}"
@@ -202,6 +220,16 @@ window.PROMPT_BUILDER_DATA = {
         ],
         architectureSection: "Architecture & Edge Cases to Handle",
         architectureByContext: {
+          scratch: [
+            "Start with a clean, modular file structure separating data/config, presentation/UI, and core application logic.",
+            "Implement complete, working v1 flows end-to-end with clean initial state, empty states, and local persistence where helpful.",
+            "Build mobile-first responsive layouts (360px+) with accessible controls and zero external dependencies unless requested."
+          ],
+          animation: [
+            "Drive all motion with GPU-composited transform (translate3d, scale, rotate) and opacity — never animate top/left/width/height.",
+            "Keep scroll-linked animations throttled via requestAnimationFrame with passive scroll listeners for locked 60fps performance.",
+            "Expose duration, easing, and scale as clean CSS custom properties and honor prefers-reduced-motion."
+          ],
           gameMovement: [
             "Model behavior with an explicit state machine (clean entry, active, and exit conditions) so movement states never conflict or lock the player.",
             "Expose key tuning parameters at the top of the script/Inspector (speed, gravity scale, detection distance, duration, cooldown, exit impulse) for rapid playtesting.",
@@ -235,6 +263,9 @@ window.PROMPT_BUILDER_DATA = {
           "End with 2–3 concrete test steps I can run right away to verify everything works."
         ],
         taskTypeLabels: {
+          scratch: "new project from scratch",
+          animation: "animation & motion implementation",
+          gameMechanic: "gameplay mechanic",
           feature: "new feature",
           bug: "bug fix",
           design: "design & UI update"
@@ -242,6 +273,24 @@ window.PROMPT_BUILDER_DATA = {
         details: "Technical Requirements",
         constraints: "Engineering Standards & Constraints",
         rulesByType: {
+          scratch: [
+            "Keep the architecture clean, modular, and beginner-readable with clear file/section separation.",
+            "Implement every requested v1 feature completely without placeholder stubs or unfinished buttons.",
+            "Ensure responsive layout on both phones (360px+) and desktop with zero console errors.",
+            "Provide a concise summary of how each file works and how to run/test it."
+          ],
+          animation: [
+            "Animate only GPU-composited properties (transform and opacity) to guarantee smooth 60fps performance.",
+            "Keep animations non-blocking (pointer-events: none on decorative layers) so text stays readable and clicks never get intercepted.",
+            "Honor @media (prefers-reduced-motion: reduce) and avoid layout thrashing on scroll or resize.",
+            "Expose key timing/speed/scale values as CSS variables or top-level constants for easy tweaking."
+          ],
+          gameMechanic: [
+            "Scope changes strictly to this single gameplay mechanic without refactoring unrelated game systems.",
+            "Use frame-rate independent movement/physics (delta-time) with explicit state transitions and clean collision checks.",
+            "Guard against edge cases (wall/floor clipping, stuck states, rapid input spamming) with zero runtime errors.",
+            "Provide a concise technical summary of modified scripts, tunable parameters, and how to test in-game."
+          ],
           feature: [
             "Scope changes strictly to this single feature without refactoring unrelated modules.",
             "Structure code cleanly with explicit state handling, input validation, and edge-case guards.",
@@ -376,11 +425,23 @@ window.PROMPT_BUILDER_DATA = {
       startBtn: "ابدأ الأسئلة",
       validationNeedIdea: "من فضلك صف ما تريد القيام به أولاً.",
 
-      // Task types
+      // Task types (auto-detected intents)
       types: {
+        scratch: {
+          title: "مشروع جديد (من الصفر)",
+          desc: "بناء تطبيق أو موقع أو لعبة جديدة بالكامل من البداية."
+        },
+        animation: {
+          title: "حركة وأنيميشن",
+          desc: "إضافة حركات سلسة أو انتقالات أو مؤثرات متحركة."
+        },
+        gameMechanic: {
+          title: "آلية لعب / حركة",
+          desc: "إضافة أو ضبط آلية لعب أو حركة محددة داخل اللعبة."
+        },
         feature: {
           title: "ميزة جديدة",
-          desc: "إضافة شيء جديد غير موجود حالياً."
+          desc: "إضافة ميزة محددة إلى مشروع موجود."
         },
         bug: {
           title: "إصلاح خطأ",
@@ -436,6 +497,9 @@ window.PROMPT_BUILDER_DATA = {
       // Generated technical prompt section headings & templates
       prompt: {
         titles: {
+          scratch: "مواصفات المهمة الهندسية — بناء مشروع جديد من الصفر",
+          animation: "مواصفات المهمة الهندسية — نظام الحركة والأنيميشن",
+          gameMechanic: "مواصفات المهمة الهندسية — تنفيذ آلية لعب",
           feature: "مواصفات المهمة الهندسية — تنفيذ ميزة جديدة",
           bug: "مواصفات المهمة الهندسية — تشخيص وإصلاح خطأ برمجي",
           design: "مواصفات المهمة الهندسية — تحسين واجهة وتجربة المستخدم"
@@ -444,6 +508,9 @@ window.PROMPT_BUILDER_DATA = {
         roleWeb: "تصرّف كمهندس واجهات وبرمجيات خبير. قدّم تنفيذاً نظيفاً وقابلاً للصيانة للمهمة التالية ({taskType}).",
         objective: "الهدف التقني",
         objectiveLead: {
+          scratch: "تصميم وبناء النسخة الأولى الكاملة (v1) من الصفر: {summary}",
+          animation: "برمجة نظام حركة وأنيميشن سلس بسرعة 60 إطاراً بالثانية: {summary}",
+          gameMechanic: "تصميم وتنفيذ آلية اللعب المطلوبة بإحساس تحكم دقيق وسلس: {summary}",
           feature: "تصميم وتنفيذ الوظيفة المطلوبة: {summary}",
           bug: "تشخيص السبب الجذري وتطبيق إصلاح دقيق للخلل المُبلّغ عنه: {summary}",
           design: "تنفيذ تحسين مركز على التصميم البصري وتجربة المستخدم: {summary}"
@@ -463,6 +530,16 @@ window.PROMPT_BUILDER_DATA = {
         ],
         architectureSection: "الهيكلة والحالات الحدية المطلوب معالجتها",
         architectureByContext: {
+          scratch: [
+            "ابدأ بهيكلة ملفات نظيفة تفصل بين البيانات/الإعدادات والواجهة والمنطق البرمجي الأساسي.",
+            "نفّذ جميع مسارات النسخة الأولى بالكامل مع معالجة الحالات الفارغة والحفظ المحلي عند الحاجة.",
+            "صمّم بتجاوب يبدأ من الجوال (360px+) مع عناصر تحكم واضحة وبدون مكتبات خارجية غير ضرورية."
+          ],
+          animation: [
+            "اعتمد في الحركة على الخصائص المسرّعة بالرسوميات فقط (transform وopacity) وتجنب تحريك top/left/width/height.",
+            "اربط حركات التمرير بـ requestAnimationFrame ومستمع scroll سلبي (passive) لضمان 60 إطاراً بالثانية.",
+            "اجعل السرعة والحجم والانسيابية في متغيرات CSS واضحة مع احترام prefers-reduced-motion."
+          ],
           gameMovement: [
             "صمّم الحركة باستخدام آلة حالة واضحة (شروط دخول ونشاط وخروج محددة) لمنع تعارض الحالات أو تعليق اللاعب.",
             "ضع معاملات الضبط الأساسية في أعلى السكربت أو Inspector (السرعة، الجاذبية، مسافة الفحص، المدة، التهدئة، قوة الدفع) لتسهيل التجربة.",
@@ -496,6 +573,9 @@ window.PROMPT_BUILDER_DATA = {
           "اختم بـ 2–3 خطوات اختبار عملية وسريعة لأتأكد فوراً أن كل شيء يعمل بنجاح."
         ],
         taskTypeLabels: {
+          scratch: "بناء مشروع جديد من الصفر",
+          animation: "نظام حركة وأنيميشن",
+          gameMechanic: "آلية لعب وحركة",
           feature: "ميزة جديدة",
           bug: "إصلاح خطأ برمجي",
           design: "تحديث تصميم وواجهة"
@@ -503,6 +583,24 @@ window.PROMPT_BUILDER_DATA = {
         details: "المتطلبات التقنية",
         constraints: "المعايير والقيود الهندسية",
         rulesByType: {
+          scratch: [
+            "حافظ على هيكلة نظيفة ومنظمة وسهلة القراءة مع فصل واضح بين الملفات والأقسام.",
+            "نفّذ جميع ميزات النسخة الأولى بالكامل دون أزرار وهمية أو أجزاء ناقصة.",
+            "تأكد من التجاوب الكامل على الجوال (360px+) والكمبيوتر بدون أي أخطاء في الكونسول.",
+            "قدّم ملخصاً موجزاً لكيفية عمل كل ملف وطريقة التشغيل والاختبار."
+          ],
+          animation: [
+            "حرّك الخصائص المسرّعة عبر GPU فقط (transform وopacity) لضمان سلاسة 60 إطاراً بالثانية.",
+            "اجعل الطبقات الزخرفية غير معيقة للنقر (pointer-events: none) وحافظ على وضوح النصوص.",
+            "احترم تفضيل @media (prefers-reduced-motion: reduce) وتجنّب إبطاء التمرير.",
+            "ضع قيم السرعة والحجم في متغيرات CSS أو ثوابت واضحة لتسهيل تعديلها لاحقاً."
+          ],
+          gameMechanic: [
+            "احصر التعديلات في هذه الآلية فقط دون إعادة هيكلة أنظمة اللعبة غير المرتبطة بها.",
+            "استخدم فيزياء وحركة مستقلة عن معدل الإطارات (delta-time) مع انتقالات حالة واضحة وفحص دقيق للاصطدام.",
+            "عالج الحالات الحدية (مثل اختراق الجدران أو تعليق الحالة أو تكرار الضغط السريع) بدون أي أخطاء تشغيل.",
+            "قدّم ملخصاً تقنياً موجزاً للسكربتات المعدّلة والمتغيرات القابلة للضبط وطريقة الاختبار داخل اللعبة."
+          ],
           feature: [
             "احصر التعديلات في هذه الميزة فقط دون إعادة هيكلة وحدات غير مرتبطة بها.",
             "نظّم الكود بوضوح مع إدارة صريحة للحالة (State) والتحقق من المدخلات والحالات الحدية.",
@@ -564,146 +662,82 @@ window.PROMPT_BUILDER_DATA = {
     ]
   },
 
-  // Questions asked one at a time, with multiple-choice options + custom typing
+  // Intent-matched questions — every question directly sharpens the user's exact idea
   questions: {
-    feature: [
+    // 1. Building an app / website / game from 0 (ONLY here do we ask which core features to include!)
+    scratch: [
       {
-        id: "featuresToAdd",
+        id: "coreFeatures",
         optional: false,
         multi: true,
         gameAware: true,
         en: {
-          question: "Which features or mechanics do you want to include?",
-          hint: "Select everything you want built, or choose Custom to describe your own.",
-          placeholder: "e.g., Add a stamina bar that drains when sprinting and regenerates after 2 seconds.",
-          promptLabel: "Requested Features & Mechanics",
+          question: "Since you're building this from scratch, which core v1 features should it include?",
+          hint: "Pick the essential features for version 1, or type your own.",
+          placeholder: "e.g., Add daily streak counter, task categories, and export to CSV.",
+          promptLabel: "Core v1 Features",
           choices: [
-            { id: "save", label: "Save & load user progress", tech: "Implement persistent state serialization (localStorage or save-slot storage) so user progress survives reloads" },
-            { id: "feedback", label: "Instant visual & sound feedback", tech: "Trigger responsive UI/audio feedback states on every key user action" },
-            { id: "controls", label: "Keyboard & mobile touch support", tech: "Support both desktop keyboard/mouse bindings and touch-friendly mobile controls (≥44px hit targets)" },
-            { id: "settings", label: "Toggleable settings / options", tech: "Expose clean user-configurable settings with immediate live updates" },
-            { id: "validation", label: "Error handling & empty states", tech: "Add input validation, defensive edge-case guards, and clear fallback/empty states" }
+            { id: "saveLocal", label: "Save user data automatically in the browser", tech: "Persist user data cleanly in localStorage so nothing is lost on page reload" },
+            { id: "searchFilter", label: "Search, filter, or organize items", tech: "Include fast client-side search, filtering, and clean empty states" },
+            { id: "darkLight", label: "Light & Dark mode toggle", tech: "Provide semantic Light and Dark theme palettes with a persistent toggle" },
+            { id: "exportShare", label: "Copy, export, or share results", tech: "Add one-click copy/export/share actions with instant confirmation feedback" },
+            { id: "bilingual", label: "English & Arabic (RTL) support", tech: "Support instant English (LTR) and Arabic (RTL) switching with logical CSS properties" }
           ],
           gameChoices: [
-            { id: "physics", label: "Responsive controls & physics polish", tech: "Tune player movement responsiveness with frame-rate independent physics, coyote time, and input buffering" },
-            { id: "hud", label: "Score, health & HUD tracking", tech: "Implement reactive HUD state synchronization for score, health, and player status indicators" },
-            { id: "juice", label: "Sound effects, particles & screen feedback", tech: "Add audio triggers, particle effects, and subtle camera/visual feedback on key gameplay events" },
-            { id: "save", label: "Save / load game progress", tech: "Implement reliable save-state serialization to persist levels, high scores, and unlocks" },
-            { id: "touch", label: "Mobile touch controls", tech: "Add responsive on-screen touch controls or gesture input for mobile viewports" }
+            { id: "coreLoop", label: "Complete playable loop (Start → Play → Game Over → Restart)", tech: "Implement a complete game state machine (Title, Active Gameplay, Game Over, instant Restart)" },
+            { id: "controls", label: "Responsive player controls & tuned physics", tech: "Build frame-rate independent player controls with crisp input response and delta-time physics" },
+            { id: "hudScore", label: "Score, health, and live HUD", tech: "Synchronize score, health, and status indicators in a clean, readable HUD" },
+            { id: "saveBest", label: "Save high score / level progress", tech: "Persist high scores and unlocked progress locally across sessions" },
+            { id: "audioJuice", label: "Sound effects & visual hit/pickup feedback", tech: "Add lightweight audio/visual feedback on key gameplay actions" }
           ]
         },
         ar: {
-          question: "ما الميزات أو الآليات التي تريد إضافتها؟",
-          hint: "اختر كل ما تريد تنفيذه، أو اختر 'مخصص' لكتابة فكرتك الخاصة.",
-          placeholder: "مثال: إضافة شريط طاقة ينقص عند الركض ويمتلئ تلقائياً بعد ثانيتين.",
-          promptLabel: "الميزات والآليات المطلوبة",
+          question: "بما أنك تبني المشروع من الصفر، ما الميزات الأساسية التي تريدها في النسخة الأولى؟",
+          hint: "اختر الميزات الأساسية للنسخة الأولى، أو اكتب اختياراتك.",
+          placeholder: "مثال: عدّاد إنجاز يومي، تصنيف للمهام، وتصدير الملف.",
+          promptLabel: "الميزات الأساسية للنسخة الأولى",
           choices: [
-            { id: "save", label: "حفظ واسترجاع التقدم تلقائياً", tech: "تطبيق حفظ مستمر للحالة (مثل localStorage) لضمان بقاء التقدم بعد إعادة التحميل" },
-            { id: "feedback", label: "استجابة بصرية وصوتية فورية", tech: "إضافة مؤشرات استجابة بصرية وصوتية واضحة عند كل تفاعل رئيسي للمستخدم" },
-            { id: "controls", label: "دعم لوحة المفاتيح ولمس الجوال", tech: "دعم اختصارات لوحة المفاتيح على الكمبيوتر وعناصر تحكم مناسبة للمس على الجوال (≥44px)" },
-            { id: "settings", label: "إعدادات وخيارات قابلة للتبديل", tech: "توفير إعدادات مرنة للمستخدم تنعكس فوراً على الواجهة" },
-            { id: "validation", label: "معالجة الأخطاء والحالات الفارغة", tech: "إضافة تحقق من المدخلات وحماية للحالات الحدية مع رسائل واضحة" }
+            { id: "saveLocal", label: "حفظ بيانات المستخدم تلقائياً في المتصفح", tech: "حفظ بيانات المستخدم تلقائياً عبر localStorage حتى لا تضيع عند التحديث" },
+            { id: "searchFilter", label: "بحث وتصفية وتنظيم العناصر", tech: "توفير بحث وتصفية فورية على جهاز المستخدم مع معالجة الحالات الفارغة" },
+            { id: "darkLight", label: "التبديل بين الوضع الفاتح والداكن", tech: "دعم الوضعين الفاتح والداكن بمتغيرات ألوان متناسقة مع حفظ الاختيار" },
+            { id: "exportShare", label: "نسخ أو تصدير أو مشاركة النتيجة", tech: "إضافة أزرار نسخ وتصدير ومشاركة بضغطة واحدة مع رسالة تأكيد فورية" },
+            { id: "bilingual", label: "دعم العربية (RTL) والإنجليزية", tech: "دعم التبديل الفوري بين العربية (RTL) والإنجليزية (LTR) بتنسيق متقن" }
           ],
           gameChoices: [
-            { id: "physics", label: "تحكم سريع وفيزياء متوازنة", tech: "ضبط استجابة تحكم اللاعب بفيزياء مستقلة عن معدل الإطارات مع تحسين توقيت القفز والحركة" },
-            { id: "hud", label: "نظام نقاط وصحة وواجهة لعب (HUD)", tech: "بناء تزامن فوري لواجهة اللعب (HUD) لعرض النقاط والصحة وحالة اللاعب" },
-            { id: "juice", label: "مؤثرات صوتية وبصرية عند التفاعل", tech: "إضافة مؤثرات صوتية وجسيمات وتغذية راجعة بصرية عند الأحداث المهمة في اللعب" },
-            { id: "save", label: "حفظ واسترجاع تقدم اللعبة", tech: "تطبيق نظام حفظ موثوق للمراحل وأعلى النقاط والإنجازات" },
-            { id: "touch", label: "أزرار تحكم باللمس للجوال", tech: "إضافة أزرار تحكم متجاوبة باللمس على الشاشة لأجهزة الهواتف" }
+            { id: "coreLoop", label: "دورة لعب كاملة (بداية ← لعب ← نهاية ← إعادة فورية)", tech: "بناء آلة حالة كاملة للعبة (شاشة البداية، اللعب، النهاية، إعادة التشغيل الفورية)" },
+            { id: "controls", label: "تحكم سريع للاعب وفيزياء متوازنة", tech: "بناء تحكم لاعب مستجيب بفيزياء مستقلة عن معدل الإطارات (delta-time)" },
+            { id: "hudScore", label: "نقاط وصحة وواجهة لعب واضحة (HUD)", tech: "مزامنة النقاط والصحة ومؤشرات الحالة في واجهة لعب واضحة" },
+            { id: "saveBest", label: "حفظ أعلى نقاط أو تقدم المراحل", tech: "حفظ أعلى النقاط والتقدم محلياً بين الجلسات" },
+            { id: "audioJuice", label: "مؤثرات صوتية وبصرية للتفاعل", tech: "إضافة مؤثرات صوتية وبصرية خفيفة عند الأحداث الرئيسية في اللعب" }
           ]
         }
       },
       {
-        id: "designPolish",
+        id: "scratchStyle",
         optional: false,
         multi: true,
-        uiOnly: true,
         en: {
-          question: "What design & visual style do you want to perfect it?",
-          hint: "Pick the look and polish details you want applied.",
-          placeholder: "e.g., Crisp white background with bold neon-blue highlights and rounded cards.",
-          promptLabel: "Design & Visual Specification",
+          question: "What overall visual style & feel should it have?",
+          hint: "Pick the look that fits your project best, or describe your own.",
+          placeholder: "e.g., Pure white minimalist layout with electric blue buttons.",
+          promptLabel: "Visual Style & Direction",
           choices: [
-            { id: "minimal", label: "Clean minimal layout & generous spacing", tech: "Use a clean, uncluttered layout with consistent spacing tokens and clear visual hierarchy" },
-            { id: "motion", label: "Smooth animations & hover transitions", tech: "Apply subtle, GPU-friendly CSS/UI transitions (150–250ms ease) on hover, focus, and state changes" },
-            { id: "theme", label: "Light & dark mode color harmony", tech: "Define semantic color variables with WCAG AA contrast across both light and dark themes" },
-            { id: "mobile", label: "Phone-first responsive layout", tech: "Design mobile-first layouts that stack cleanly at 360px–480px and expand gracefully on desktop" },
-            { id: "bold", label: "Bold, crisp typography & clear buttons", tech: "Establish strong typographic hierarchy and high-contrast primary/secondary action buttons" }
+            { id: "minimalWhite", label: "Crisp white minimal studio look", tech: "Use a clean pure-white surface palette with generous whitespace, sharp typography, and subtle borders" },
+            { id: "darkSleek", label: "Sleek dark developer/gaming look", tech: "Use a high-contrast deep-charcoal dark theme with subtle accent highlights" },
+            { id: "playful", label: "Colorful, playful & energetic", tech: "Use vibrant accent colors, rounded tactile cards, and lively micro-interactions" },
+            { id: "compact", label: "Fast, compact utility layout (no clutter)", tech: "Keep the UI focused and uncluttered so primary actions are immediately visible" }
           ]
         },
         ar: {
-          question: "ما اللمسات التصميمية التي تريدها لإتقان الشكل؟",
-          hint: "اختر تفاصيل التصميم والمظهر التي تناسب مشروعك.",
-          placeholder: "مثال: خلفية بيضاء نقية مع ألوان زرقاء بارزة وبطاقات بحواف دائرية.",
-          promptLabel: "مواصفات التصميم والمظهر",
+          question: "ما الأسلوب البصري والمظهر العام الذي تريده للمشروع؟",
+          hint: "اختر الطابع الذي يناسب مشروعك، أو صف مظهرك الخاص.",
+          placeholder: "مثال: خلفية بيضاء نقية وبسيطة مع أزرار زرقاء واضحة.",
+          promptLabel: "الأسلوب البصري والتصميم العام",
           choices: [
-            { id: "minimal", label: "تصميم بسيط ونظيف بمسافات مريحة", tech: "اعتماد تخطيط نظيف وغير مزدحم مع مسافات متناسقة وتسلسل بصري واضح" },
-            { id: "motion", label: "حركات ناعمة وتأثيرات انتقال سلسة", tech: "إضافة انتقالات وحركات خفيفة وسلسة (150–250ms) عند التمرير وتغيير الحالة" },
-            { id: "theme", label: "تناسق ألوان للوضع الفاتح والداكن", tech: "استخدام متغيرات ألوان متناسقة بتباين عالٍ مريح للقراءة في الوضعين الفاتح والداكن" },
-            { id: "mobile", label: "تصميم متجاوب مثالي للجوال", tech: "بناء تخطيط يبدأ من الجوال (360px–480px) ويتوسع بسلاسة على شاشات الكمبيوتر" },
-            { id: "bold", label: "خطوط واضحة وأزرار بارزة سهلة الضغط", tech: "توضيح تدرج الخطوط والعناوين مع أزرار رئيسية وثانوية عالية الوضوح" }
-          ]
-        }
-      },
-      {
-        id: "gameTrigger",
-        optional: false,
-        multi: true,
-        gameGameplayOnly: true,
-        en: {
-          question: "How should the player trigger and feel this movement/mechanic?",
-          hint: "Pick the input feel and physics behavior you want, or type your own.",
-          placeholder: "e.g., Automatically attach when jumping near a wall, tilt camera slightly, and launch off when pressing Space.",
-          promptLabel: "Input Trigger & Gameplay Feel",
-          choices: [
-            { id: "autoDetect", label: "Trigger automatically on contact / proximity", tech: "Activate automatically via raycast or collision detection when the player meets the surface or condition" },
-            { id: "keyPress", label: "Dedicated button / key press (e.g. Shift, Space, E)", tech: "Bind to a dedicated input action with input buffering for crisp activation" },
-            { id: "holdRelease", label: "Hold to sustain, release to cancel", tech: "Maintain the active state while input is held and transition cleanly back to normal movement on release" },
-            { id: "momentum", label: "Preserve momentum + smooth camera tilt/feedback", tech: "Preserve entry velocity/momentum and apply subtle camera tilt or FOV interpolation for strong game feel" },
-            { id: "cooldown", label: "Limit duration or add a short cooldown", tech: "Enforce a configurable max duration or cooldown timer that resets cleanly on ground contact" }
-          ]
-        },
-        ar: {
-          question: "كيف يجب أن يُفعّل اللاعب هذه الحركة أو الآلية ويشعر بها؟",
-          hint: "اختر أسلوب التحكم والإحساس الفيزيائي المناسب، أو اكتب اختيارك.",
-          placeholder: "مثال: الالتصاق تلقائياً عند القفز بجانب جدار مع إمالة خفيفة للكاميرا والانطلاق عند الضغط على مسافة.",
-          promptLabel: "طريقة التفعيل وإحساس اللعب",
-          choices: [
-            { id: "autoDetect", label: "تفعيل تلقائي عند ملامسة السطح أو الاقتراب", tech: "تفعيل الحالة تلقائياً عبر فحص الأشعة (Raycast) أو الاصطدام عند تحقق الشرط" },
-            { id: "keyPress", label: "زر مخصص (مثل Shift أو Space أو E)", tech: "ربط الآلية بمدخل زر مخصص مع تخزين مؤقت للإدخال (Input Buffering) لاستجابة فورية" },
-            { id: "holdRelease", label: "الضغط المستمر للاستمرار والإفلات للإلغاء", tech: "إبقاء الحالة نشطة أثناء الاستمرار بالضغط والعودة السلسة للحركة العادية عند الإفلات" },
-            { id: "momentum", label: "الحفاظ على الزخم + إمالة خفيفة للكاميرا", tech: "الحفاظ على سرعة وزخم اللاعب مع إمالة سلسة للكاميرا لإحساس لعب احترافي" },
-            { id: "cooldown", label: "تحديد مدة قصوى أو وقت تهدئة قصير", tech: "إضافة مدة قصوى أو مؤقت تهدئة قابل للتعديل يُعاد ضبطه عند ملامسة الأرض" }
-          ]
-        }
-      },
-      {
-        id: "where",
-        optional: false,
-        multi: false,
-        uiOnly: true,
-        en: {
-          question: "Where should this feature live?",
-          hint: "Pick the main area or type the exact screen/file.",
-          placeholder: "e.g., Inside the main gameplay HUD and pause menu.",
-          promptLabel: "Target Module & Placement",
-          choices: [
-            { id: "main", label: "Main screen / gameplay view", tech: "Integrate directly into the primary screen / active gameplay view" },
-            { id: "header", label: "Top navigation bar / header", tech: "Mount inside the persistent top header / navigation bar component" },
-            { id: "modal", label: "Popup menu / modal panel", tech: "Render inside an accessible, dismissible modal or overlay panel" },
-            { id: "dedicated", label: "Its own dedicated section or screen", tech: "Create a dedicated, self-contained view or screen route for this feature" }
-          ]
-        },
-        ar: {
-          question: "أين يجب أن تظهر هذه الميزة؟",
-          hint: "اختر المكان الرئيسي أو اكتب اسم الشاشة أو الملف.",
-          placeholder: "مثال: داخل شاشة اللعب الرئيسية وقائمة الإيقاف المؤقت.",
-          promptLabel: "الموضع والوحدة المستهدفة",
-          choices: [
-            { id: "main", label: "الشاشة الرئيسية / شاشة اللعب", tech: "دمج الميزة مباشرة داخل الشاشة الرئيسية أو مشهد اللعب النشط" },
-            { id: "header", label: "الشريط العلوي (Header)", tech: "إضافة الميزة داخل شريط التنقل العلوي الثابت" },
-            { id: "modal", label: "نافذة منبثقة / قائمة جانبية", tech: "عرض الميزة داخل نافذة منبثقة (Modal) سهلة الفتح والإغلاق" },
-            { id: "dedicated", label: "قسم أو صفحة مستقلة خاصة بها", tech: "إنشاء قسم أو شاشة مستقلة مخصصة لهذه الميزة" }
+            { id: "minimalWhite", label: "مظهر أبيض نقي وبسيط", tech: "اعتماد خلفية بيضاء نقية بمساحات مريحة وخطوط واضحة وحدود هادئة" },
+            { id: "darkSleek", label: "مظهر داكن أنيق (أسلوب ألعاب ومطورين)", tech: "اعتماد وضع داكن عالي التباين مع لمسات لونية هادئة وواضحة" },
+            { id: "playful", label: "ملوّن وحيوي وممتع", tech: "استخدام ألوان حيوية وبطاقات دائرية وحركات تفاعلية خفيفة" },
+            { id: "compact", label: "سريع ومختصر بدون ازدحام", tech: "إبقاء الواجهة مركّزة ونظيفة بحيث تكون الأزرار الأساسية واضحة فوراً" }
           ]
         }
       },
@@ -711,73 +745,328 @@ window.PROMPT_BUILDER_DATA = {
         id: "done",
         optional: false,
         multi: true,
-        gameAware: true,
         en: {
-          question: "How will you know it's perfected and done?",
-          hint: "Select your quality checks or add your own test.",
-          placeholder: "e.g., Player can wall run smoothly across gaps and jump off without clipping.",
-          promptLabel: "Acceptance & Verification Criteria",
+          question: "How should it work across devices & how will you test v1?",
+          hint: "Pick the quality checks that matter most for launch.",
+          placeholder: "e.g., Opens directly in any browser with zero setup and works on iPhone.",
+          promptLabel: "Device Support & Launch Checks",
           choices: [
-            { id: "zeroErrors", label: "Zero console or runtime errors", tech: "Runs cleanly with zero unhandled exceptions or console warnings" },
-            { id: "mobileOk", label: "Works smoothly on phones & desktop", tech: "Verified across both narrow mobile viewports (390px) and desktop browsers with no overflow" },
-            { id: "persists", label: "State & settings stay saved on reload", tech: "User state persists accurately across page refreshes or restarts" },
-            { id: "noBreak", label: "Existing features still work untouched", tech: "All previously working flows and UI elements remain regression-free" }
-          ],
-          gameChoices: [
-            { id: "noClip", label: "No clipping through walls, floors, or getting stuck", tech: "Verified collision boundaries prevent wall/floor clipping and never leave the player stuck in a locked state" },
-            { id: "fpsIndep", label: "Feels identical and smooth at any frame rate", tech: "Movement and physics remain consistent across varying frame rates using delta-time" },
-            { id: "cleanReset", label: "Cleanly transitions back to idle / run / jump", tech: "State machine transitions cleanly back to grounded/airborne movement on exit or landing" },
-            { id: "zeroErrors", label: "Zero console or engine runtime errors", tech: "Executes cleanly with zero null-reference exceptions or engine warnings" }
+            { id: "mobileFirst", label: "Works cleanly on phones & desktop (no horizontal scroll)", tech: "Ensure mobile-first responsiveness down to 360px with 44px+ tap targets and zero overflow" },
+            { id: "zeroSetup", label: "Runs 100% locally in browser (no backend / API)", tech: "Keep the implementation 100% client-side with zero external API keys or server setup" },
+            { id: "zeroErrors", label: "Zero console or runtime errors", tech: "Verify all flows run cleanly with zero unhandled exceptions or console errors" }
           ]
         },
         ar: {
-          question: "كيف ستتأكد أنها مكتملة ومتقنة؟",
-          hint: "اختر معايير التحقق أو اكتب اختبارك الخاص.",
-          placeholder: "مثال: يستطيع اللاعب الجري على الجدار والقفز منه بسلاسة دون أي اختراق.",
-          promptLabel: "معايير القبول والتحقق",
+          question: "كيف يجب أن يعمل على الأجهزة وكيف ستختبر النسخة الأولى؟",
+          hint: "اختر معايير الجودة الأهم قبل النشر.",
+          placeholder: "مثال: يفتح مباشرة في أي متصفح بدون إعدادات ويعمل بسلاسة على الجوال.",
+          promptLabel: "التوافق ومعايير التحقق",
           choices: [
-            { id: "zeroErrors", label: "بدون أي أخطاء برمجية في الكونسول", tech: "يعمل بسلاسة تامة دون أي أخطاء وقت التشغيل أو تحذيرات في الكونسول" },
-            { id: "mobileOk", label: "يعمل بسلاسة على الجوال والكمبيوتر", tech: "تم التحقق من التوافق التام على شاشات الجوال (390px) والكمبيوتر بدون تمرير أفقي" },
-            { id: "persists", label: "تبقى الإعدادات والتقدم محفوظة بعد التحديث", tech: "تستمر حالة المستخدم محفوظة بدقة بعد إعادة تحميل الصفحة أو إعادة التشغيل" },
-            { id: "noBreak", label: "لا تتأثر الميزات الحالية بأي عطل", tech: "بقاء جميع الوظائف والواجهات السابقة تعمل بنفس الكفاءة دون تراجع" }
-          ],
-          gameChoices: [
-            { id: "noClip", label: "بدون اختراق للجدران أو الأرضية أو تعليق اللاعب", tech: "التحقق من حدود الاصطدام لمنع اختراق الجدران أو بقاء اللاعب عالقاً في حالة مغلقة" },
-            { id: "fpsIndep", label: "ثابت وسلس على أي معدل إطارات (FPS)", tech: "ثبات سرعة الحركة والفيزياء عبر مختلف معدلات الإطارات باستخدام delta-time" },
-            { id: "cleanReset", label: "العودة السلسة للمشي والقفز العادي بعد الانتهاء", tech: "انتقال نظيف لآلة الحالة (State Machine) نحو الحركة العادية عند الهبوط أو الإلغاء" },
-            { id: "zeroErrors", label: "بدون أي أخطاء تشغيل في المحرك", tech: "تنفيذ نظيف بدون أي أخطاء null-reference أو تحذيرات في المحرك" }
+            { id: "mobileFirst", label: "يعمل بسلاسة على الجوال والكمبيوتر (بدون تمرير أفقي)", tech: "ضمان تجاوب كامل حتى عرض 360px مع أزرار لا تقل عن 44px وبدون تمرير أفقي" },
+            { id: "zeroSetup", label: "يعمل محلياً 100% في المتصفح (بدون سيرفر أو API)", tech: "إبقاء التنفيذ محلياً بالكامل في المتصفح دون الحاجة لخادم أو مفاتيح API" },
+            { id: "zeroErrors", label: "بدون أي أخطاء برمجية في الكونسول", tech: "التحقق من عمل جميع المسارات بدون أي أخطاء وقت التشغيل أو الكونسول" }
           ]
         }
       }
     ],
 
+    // 2. Animation & Motion (ONLY animation questions — never asks about unrelated design/features!)
+    animation: [
+      {
+        id: "animTrigger",
+        optional: false,
+        multi: true,
+        en: {
+          question: "When should this animation play or react?",
+          hint: "Pick what drives the motion, or describe the exact trigger.",
+          placeholder: "e.g., Float continuously in the background and speed up slightly when scrolling.",
+          promptLabel: "Animation Trigger & Lifecycle",
+          choices: [
+            { id: "loop", label: "Continuously looping / ambient motion", tech: "Run a smooth continuous CSS keyframe loop (infinite alternate) with seamless easing" },
+            { id: "scroll", label: "Reacts to scrolling (parallax / scroll reveal)", tech: "Drive scroll-reactive parallax/motion via requestAnimationFrame and a passive scroll listener" },
+            { id: "hoverClick", label: "On hover, focus, or click / tap", tech: "Trigger crisp interactive transitions on :hover, :focus-visible, and active press states" },
+            { id: "enter", label: "When elements appear or views switch", tech: "Animate element entry and view transitions cleanly with subtle translate + fade-in" }
+          ]
+        },
+        ar: {
+          question: "متى يجب أن تعمل هذه الحركة أو تتفاعل؟",
+          hint: "اختر ما يُشغّل الحركة أو صف التوقيت المطلوب.",
+          placeholder: "مثال: تتحرك باستمرار في الخلفية وتتفاعل بنعومة عند التمرير.",
+          promptLabel: "مشغّل الحركة ودورة عملها",
+          choices: [
+            { id: "loop", label: "حركة مستمرة وناعمة في الخلفية", tech: "تشغيل حلقة CSS keyframes مستمرة وسلسة (infinite alternate) بانسيابية طبيعية" },
+            { id: "scroll", label: "تتفاعل مع التمرير (Parallax / عند النزول)", tech: "ربط الحركة بالتمرير عبر requestAnimationFrame ومستمع scroll سلبي (passive)" },
+            { id: "hoverClick", label: "عند التمرير بالماوس أو الضغط / اللمس", tech: "تفعيل انتقالات تفاعلية دقيقة عند التمرير والتركيز والضغط" },
+            { id: "enter", label: "عند ظهور العناصر أو الانتقال بين الخطوات", tech: "تحريك دخول العناصر وتبديل الشاشات بانزلاق خفيف وتلاشي سلس" }
+          ]
+        }
+      },
+      {
+        id: "animFeel",
+        optional: false,
+        multi: true,
+        en: {
+          question: "What speed, feel, and controls should the animation have?",
+          hint: "Define the exact pacing so it feels intentional, not jittery.",
+          placeholder: "e.g., Slow dreamy drift by default, plus a Fast/Slow/Off toggle.",
+          promptLabel: "Motion Feel, Pacing & Controls",
+          choices: [
+            { id: "subtleEase", label: "Smooth & subtle (150–300ms cubic-bezier)", tech: "Use refined easing (cubic-bezier(0.22, 1, 0.36, 1)) with 150–300ms transitions" },
+            { id: "slowAmbient", label: "Slow, fluid ambient drift", tech: "Use slow, organic drift paths with staggered durations across elements so motion never feels robotic" },
+            { id: "snappySpring", label: "Snappy, bouncy micro-interaction feel", tech: "Apply a crisp spring-like curve with subtle scale feedback on press/completion" },
+            { id: "userControl", label: "Let the user adjust speed or turn motion off", tech: "Expose user-selectable speed/intensity controls (Off/Slow/Normal/Fast) persisted in localStorage" }
+          ]
+        },
+        ar: {
+          question: "ما سرعة الحركة وإحساسها وخيارات التحكم بها؟",
+          hint: "حدد الإيقاع المناسب حتى تبدو الحركة احترافية وليست مزعجة.",
+          placeholder: "مثال: حركة بطيئة وهادئة افتراضياً مع زر لتغيير السرعة أو الإيقاف.",
+          promptLabel: "إحساس الحركة والسرعة والتحكم",
+          choices: [
+            { id: "subtleEase", label: "سلسة وهادئة (150–300ms بانسيابية)", tech: "استخدام منحنى انسيابية ناعم (cubic-bezier) بمدة 150–300ms" },
+            { id: "slowAmbient", label: "حركة محيطية بطيئة وعضوية", tech: "استخدام مسارات حركة بطيئة ومتفاوتة التوقيت بين العناصر لتبدو طبيعية وغير متكررة" },
+            { id: "snappySpring", label: "سريعة ومرنة عند التفاعل", tech: "تطبيق استجابة مرنة وخفيفة بتكبير/تصغير طفيف عند الضغط أو الاكتمال" },
+            { id: "userControl", label: "السماح للمستخدم بتغيير السرعة أو إيقافها", tech: "توفير خيارات للمستخدم لتغيير السرعة أو الإيقاف مع حفظ اختياره تلقائياً" }
+          ]
+        }
+      },
+      {
+        id: "done",
+        optional: false,
+        multi: true,
+        en: {
+          question: "What performance & polish guards should apply?",
+          hint: "Lock in smooth 60fps performance on both phones and desktop.",
+          placeholder: "e.g., Must stay behind text and never cause horizontal scrollbar.",
+          promptLabel: "Performance & Motion Safeguards",
+          choices: [
+            { id: "gpuOnly", label: "Smooth 60fps (GPU transform & opacity only)", tech: "Animate strictly transform and opacity with will-change: transform for locked 60fps" },
+            { id: "nonBlocking", label: "Never block clicks or hurt text readability", tech: "Keep decorative animation layers pointer-events: none behind content with overflow: hidden" },
+            { id: "reducedMotion", label: "Respect user 'Reduce Motion' setting", tech: "Disable or simplify animations automatically under @media (prefers-reduced-motion: reduce)" }
+          ]
+        },
+        ar: {
+          question: "ما قواعد الأداء والسلاسة المطلوبة؟",
+          hint: "اضمن عمل الحركة بسرعة 60 إطاراً على الجوال والكمبيوتر.",
+          placeholder: "مثال: تبقى خلف النصوص ولا تسبب تمرير أفقي أبداً.",
+          promptLabel: "قواعد الأداء وسلاسة الحركة",
+          choices: [
+            { id: "gpuOnly", label: "سلاسة 60 إطاراً (تحريك transform وopacity فقط)", tech: "تحريك transform وopacity فقط مع will-change: transform لضمان 60 إطاراً بالثانية" },
+            { id: "nonBlocking", label: "لا تعيق النقر ولا تقلل وضوح النص", tech: "إبقاء طبقة الحركة خلف المحتوى مع pointer-events: none وoverflow: hidden" },
+            { id: "reducedMotion", label: "احترام إعداد تقليل الحركة في الجهاز", tech: "إيقاف أو تبسيط الحركة تلقائياً عند تفعيل prefers-reduced-motion" }
+          ]
+        }
+      }
+    ],
+
+    // 3. Specific Game Mechanic / Movement (ONLY gameplay & physics questions — zero random features or UI!)
+    gameMechanic: [
+      {
+        id: "gameTrigger",
+        optional: false,
+        multi: true,
+        en: {
+          question: "How should the player trigger and control this mechanic?",
+          hint: "Pick the exact input & activation rules for this mechanic.",
+          placeholder: "e.g., Auto-attach when airborne next to a wall; press Space to wall-jump off.",
+          promptLabel: "Input Trigger & Activation Rules",
+          choices: [
+            { id: "autoDetect", label: "Automatically on wall / surface / target contact", tech: "Activate automatically via raycast or collision detection when the player meets the surface or condition" },
+            { id: "keyPress", label: "Dedicated button / key press (e.g. Shift, Space, E)", tech: "Bind to a dedicated input action with input buffering for crisp activation" },
+            { id: "holdRelease", label: "Hold to sustain, release to cancel", tech: "Maintain the active state while input is held and transition cleanly back to normal movement on release" },
+            { id: "touchSupport", label: "Support both keyboard/gamepad & mobile touch", tech: "Abstract input behind a unified action handler supporting keyboard, gamepad, and mobile touch controls" }
+          ]
+        },
+        ar: {
+          question: "كيف يجب أن يُفعّل اللاعب هذه الآلية ويتحكم بها؟",
+          hint: "اختر قواعد الإدخال والتفعيل الدقيقة لهذه الآلية.",
+          placeholder: "مثال: تلتصق تلقائياً عند القفز بجانب جدار، والضغط على مسافة يقفز من الجدار.",
+          promptLabel: "طريقة التفعيل وقواعد التحكم",
+          choices: [
+            { id: "autoDetect", label: "تلقائياً عند ملامسة الجدار أو السطح أو الهدف", tech: "تفعيل الحالة تلقائياً عبر فحص الأشعة (Raycast) أو الاصطدام عند تحقق الشرط" },
+            { id: "keyPress", label: "بزر مخصص (مثل Shift أو Space أو E)", tech: "ربط الآلية بمدخل زر مخصص مع تخزين مؤقت للإدخال (Input Buffering) لاستجابة فورية" },
+            { id: "holdRelease", label: "الضغط المستمر للاستمرار والإفلات للإلغاء", tech: "إبقاء الحالة نشطة أثناء الاستمرار بالضغط والعودة السلسة للحركة العادية عند الإفلات" },
+            { id: "touchSupport", label: "دعم لوحة المفاتيح ويد التحكم ولمس الجوال", tech: "فصل منطق الإدخال لدعم لوحة المفاتيح ويد التحكم وأزرار اللمس على الجوال" }
+          ]
+        }
+      },
+      {
+        id: "gameFeel",
+        optional: false,
+        multi: true,
+        en: {
+          question: "What physics feel & tunable parameters should be included?",
+          hint: "Pick what makes this mechanic feel crisp and easy to tune.",
+          placeholder: "e.g., Reduced gravity while wall running, 1.5s max duration, slight camera tilt.",
+          promptLabel: "Physics Feel & Tunable Parameters",
+          choices: [
+            { id: "momentum", label: "Preserve momentum + tunable speed & gravity", tech: "Preserve entry velocity/momentum and expose tunable speed, gravity scale, and impulse parameters" },
+            { id: "cooldown", label: "Max duration, cooldown & ground reset", tech: "Enforce configurable max duration, exit re-attach lockout, and cooldown reset on ground contact" },
+            { id: "cameraJuice", label: "Subtle camera tilt, FOV boost, or feedback cues", tech: "Add subtle camera tilt/FOV interpolation and optional audio/particle hooks for tactile game feel" },
+            { id: "coyote", label: "Coyote time & input buffering for forgiving feel", tech: "Include configurable coyote time and input buffering windows so timing feels responsive" }
+          ]
+        },
+        ar: {
+          question: "ما الإحساس الفيزيائي والمعاملات القابلة للضبط التي تريدها؟",
+          hint: "اختر ما يجعل الحركة ممتعة وسهلة التعديل لاحقاً.",
+          placeholder: "مثال: جاذبية مخفضة أثناء الجري على الجدار، مدة قصوى 1.5 ثانية، وإمالة خفيفة للكاميرا.",
+          promptLabel: "الإحساس الفيزيائي والمعاملات القابلة للضبط",
+          choices: [
+            { id: "momentum", label: "الحفاظ على الزخم + سرعة وجاذبية قابلة للتعديل", tech: "الحفاظ على سرعة وزخم اللاعب مع إتاحة ضبط السرعة والجاذبية وقوة الدفع بسهولة" },
+            { id: "cooldown", label: "مدة قصوى ووقت تهدئة وإعادة ضبط عند الهبوط", tech: "تحديد مدة قصوى ومنع إعادة الالتصاق الفوري وإعادة ضبط المؤقت عند ملامسة الأرض" },
+            { id: "cameraJuice", label: "إمالة خفيفة للكاميرا أو مؤثرات إحساس باللعب", tech: "إضافة إمالة سلسة للكاميرا أو تغيير خفيف في زاوية الرؤية ومؤثرات تفاعلية" },
+            { id: "coyote", label: "توقيت مرن (Coyote Time) واستجابة فورية للضغط", tech: "إضافة نافذة تسامح زمنية (Coyote Time) وتخزين مؤقت للضغط لتحسين دقة التحكم" }
+          ]
+        }
+      },
+      {
+        id: "done",
+        optional: false,
+        multi: true,
+        en: {
+          question: "Which edge cases & in-game tests must pass?",
+          hint: "Prevent the classic game-dev bugs before they happen.",
+          placeholder: "e.g., Player can chain wall runs across 2 walls without clipping or sticking.",
+          promptLabel: "Edge Cases & Playtest Criteria",
+          choices: [
+            { id: "noClip", label: "No clipping through walls/floors or getting stuck", tech: "Verify collision boundaries prevent wall/floor clipping and never leave the player stuck in a locked state" },
+            { id: "fpsIndep", label: "Identical speed & physics at any frame rate (FPS)", tech: "Keep movement and physics frame-rate independent using delta-time" },
+            { id: "cleanReset", label: "Clean exit back to normal idle / run / jump", tech: "Ensure state machine transitions cleanly back to grounded/airborne movement on exit or landing" },
+            { id: "zeroErrors", label: "Zero null-reference or engine runtime errors", tech: "Guard all component/raycast references so it runs with zero engine warnings or exceptions" }
+          ]
+        },
+        ar: {
+          question: "ما الحالات الحدية واختبارات اللعب التي يجب أن تنجح؟",
+          hint: "امنع أخطاء الألعاب الشائعة قبل حدوثها.",
+          placeholder: "مثال: يستطيع اللاعب الانتقال بين جدارين بسلاسة دون اختراق أو تعليق.",
+          promptLabel: "الحالات الحدية ومعايير الاختبار",
+          choices: [
+            { id: "noClip", label: "بدون اختراق للجدران/الأرضية أو تعليق اللاعب", tech: "التحقق من حدود الاصطدام لمنع اختراق الجدران أو بقاء اللاعب عالقاً" },
+            { id: "fpsIndep", label: "نفس السرعة والفيزياء على أي معدل إطارات (FPS)", tech: "ثبات سرعة الحركة والفيزياء عبر مختلف معدلات الإطارات باستخدام delta-time" },
+            { id: "cleanReset", label: "عودة سلسة للمشي والقفز العادي بعد الانتهاء", tech: "انتقال نظيف لآلة الحالة نحو الحركة العادية عند الهبوط أو الإلغاء" },
+            { id: "zeroErrors", label: "بدون أي أخطاء تشغيل في المحرك", tech: "حماية جميع المراجع والفحوصات للعمل بدون أي أخطاء أو تحذيرات في المحرك" }
+          ]
+        }
+      }
+    ],
+
+    // 4. Adding a specific feature to an EXISTING app/website (focused — no random extra features!)
+    feature: [
+      {
+        id: "where",
+        optional: false,
+        multi: false,
+        en: {
+          question: "Where in your app should this feature live?",
+          hint: "Pinpoint the exact location so nothing else gets moved around.",
+          placeholder: "e.g., Inside the top header bar next to the language button.",
+          promptLabel: "Target Module & Placement",
+          choices: [
+            { id: "main", label: "Main workspace / primary screen", tech: "Integrate directly into the primary workspace view" },
+            { id: "header", label: "Top navigation bar / header", tech: "Mount inside the persistent top header / navigation bar" },
+            { id: "modal", label: "Slide-over drawer or popup modal", tech: "Render inside an accessible, dismissible drawer or modal overlay" },
+            { id: "dedicated", label: "Its own dedicated section or tab", tech: "Add a clean, self-contained section or tab for this feature" }
+          ]
+        },
+        ar: {
+          question: "أين يجب أن تظهر هذه الميزة داخل موقعك أو تطبيقك؟",
+          hint: "حدد المكان الدقيق حتى لا يتغير باقي الترتيب.",
+          placeholder: "مثال: في الشريط العلوي بجانب زر اللغة.",
+          promptLabel: "الموضع والوحدة المستهدفة",
+          choices: [
+            { id: "main", label: "الشاشة الرئيسية / مساحة العمل", tech: "دمج الميزة مباشرة داخل مساحة العمل الرئيسية" },
+            { id: "header", label: "الشريط العلوي (Header)", tech: "إضافة الميزة داخل شريط التنقل العلوي الثابت" },
+            { id: "modal", label: "قائمة جانبية أو نافذة منبثقة", tech: "عرض الميزة داخل قائمة جانبية أو نافذة منبثقة سهلة الإغلاق" },
+            { id: "dedicated", label: "قسم أو تبويب مستقل خاص بها", tech: "إضافة قسم أو تبويب مستقل ومنظم لهذه الميزة" }
+          ]
+        }
+      },
+      {
+        id: "behavior",
+        optional: false,
+        multi: true,
+        en: {
+          question: "What should happen when someone uses it?",
+          hint: "Pick the exact behavior rules this feature needs, or describe step-by-step.",
+          placeholder: "e.g., Clicking Auto switches to Dark at 7 PM and Light at 6 AM automatically.",
+          promptLabel: "Expected Behavior & State Rules",
+          choices: [
+            { id: "instant", label: "Update the screen immediately with zero reload", tech: "Apply state changes reactively on the client with immediate visual feedback" },
+            { id: "persist", label: "Remember the user's choice after refresh", tech: "Persist the user's setting or data in localStorage with safe fallback handling" },
+            { id: "validate", label: "Validate inputs & handle empty/error states cleanly", tech: "Validate user input and provide clear, non-destructive empty and error states" },
+            { id: "feedback", label: "Show clear confirmation (e.g. Saved / Copied)", tech: "Display a brief, accessible confirmation state after the action completes" }
+          ]
+        },
+        ar: {
+          question: "ماذا يجب أن يحدث عند استخدام هذه الميزة؟",
+          hint: "اختر قواعد السلوك المطلوبة، أو صف الخطوات بالتفصيل.",
+          placeholder: "مثال: اختيار تلقائي يبدّل للداكن الساعة 7 مساءً وللفاتح 6 صباحاً.",
+          promptLabel: "السلوك المتوقع وقواعد الحالة",
+          choices: [
+            { id: "instant", label: "تحديث الشاشة فوراً بدون إعادة تحميل", tech: "تطبيق تغييرات الحالة فورياً على الواجهة مع استجابة بصرية مباشرة" },
+            { id: "persist", label: "حفظ اختيار المستخدم بعد تحديث الصفحة", tech: "حفظ تفضيل أو بيانات المستخدم في localStorage مع معالجة آمنة للأخطاء" },
+            { id: "validate", label: "التحقق من المدخلات ومعالجة الحالات الفارغة", tech: "التحقق من صحة المدخلات وتوفير رسائل واضحة للحالات الفارغة أو الخاطئة" },
+            { id: "feedback", label: "إظهار تأكيد واضح بعد التنفيذ (مثل تم الحفظ)", tech: "عرض حالة تأكيد واضحة ومؤقتة فور اكتمال الإجراء" }
+          ]
+        }
+      },
+      {
+        id: "done",
+        optional: false,
+        multi: true,
+        en: {
+          question: "What must stay untouched & how will you verify it?",
+          hint: "Keep the change safe, focused, and easy to test.",
+          placeholder: "e.g., Existing buttons keep working and there are zero console errors.",
+          promptLabel: "Scope Guard & Verification",
+          choices: [
+            { id: "noBreak", label: "Do not break or rewrite existing features/layout", tech: "Keep existing features, layout, and unrelated modules completely untouched" },
+            { id: "mobileOk", label: "Works cleanly on both phones & desktop", tech: "Verify responsive layout and 44px+ tap targets across mobile (390px) and desktop" },
+            { id: "zeroErrors", label: "Zero console or runtime errors", tech: "Confirm clean execution with zero unhandled exceptions or console warnings" }
+          ]
+        },
+        ar: {
+          question: "ما الذي يجب عدم لمسه وكيف ستتأكد من نجاح الميزة؟",
+          hint: "حافظ على التعديل آمناً ومحدداً وسهل الاختبار.",
+          placeholder: "مثال: تبقى جميع الأزرار الحالية تعمل دون أي أخطاء في الكونسول.",
+          promptLabel: "حماية النطاق ومعايير التحقق",
+          choices: [
+            { id: "noBreak", label: "عدم كسر أو إعادة كتابة الميزات والتصميم الحالي", tech: "إبقاء الميزات والتنسيق والوحدات غير المرتبطة دون أي تعديل أو تراجع" },
+            { id: "mobileOk", label: "يعمل بسلاسة على الجوال والكمبيوتر", tech: "التحقق من التجاوب ومقاسات اللمس (44px+) على الجوال (390px) والكمبيوتر" },
+            { id: "zeroErrors", label: "بدون أي أخطاء برمجية في الكونسول", tech: "التأكد من العمل النظيف بدون أي أخطاء أو تحذيرات في الكونسول" }
+          ]
+        }
+      }
+    ],
+
+    // 5. Bug Fix (3 focused debugging questions)
     bug: [
       {
         id: "actual",
         optional: false,
         multi: true,
         en: {
-          question: "What is happening right now? (The bug)",
-          hint: "Pick what best matches the issue, or type exact details.",
-          placeholder: "e.g., Tapping the Start button does nothing on iPhone Safari.",
+          question: "What exact broken behavior are you seeing?",
+          hint: "Pick what matches best, or describe what happens on screen.",
+          placeholder: "e.g., Tapping the Share button does nothing on desktop Chrome.",
           promptLabel: "Observed Defect",
           choices: [
             { id: "noResponse", label: "Button or control does nothing", tech: "Interactive control fails to invoke its click/touch event handler or trigger state transitions" },
             { id: "wrongState", label: "Data / score / screen doesn't update", tech: "UI or HUD state fails to re-render or synchronize after the underlying data mutates" },
-            { id: "crash", label: "App freezes, lags, or crashes", tech: "Runtime execution encounters an unhandled exception, infinite loop, or severe frame-rate bottleneck" },
+            { id: "crash", label: "App freezes, lags, or crashes", tech: "Runtime execution encounters an unhandled exception, infinite loop, or frame-rate bottleneck" },
             { id: "layoutBroken", label: "Layout looks broken or cut off", tech: "Visual elements overflow, overlap, or misalign on certain viewport widths" }
           ]
         },
         ar: {
-          question: "ماذا يحدث حالياً؟ (المشكلة)",
-          hint: "اختر أقرب وصف للخلل أو اكتب التفاصيل الدقيقة.",
-          placeholder: "مثال: الضغط على زر البدء لا يفعل شيئاً على متصفح الجوال.",
+          question: "ما السلوك الخاطئ الذي تراه بالتحديد؟",
+          hint: "اختر أقرب وصف للخلل أو اكتب ما يحدث على الشاشة.",
+          placeholder: "مثال: الضغط على زر المشاركة لا يفعل شيئاً على الكمبيوتر.",
           promptLabel: "الخلل المرصود حالياً",
           choices: [
-            { id: "noResponse", label: "الزر أو التحكم لا يستجيب نهائياً", tech: "فشل عنصر التحكم في استدعاء معالج الحدث (Event Handler) أو تحديث الحالة" },
-            { id: "wrongState", label: "البيانات أو النقاط أو الشاشة لا تتحدث", tech: "عدم تزامن واجهة المستخدم أو واجهة اللعب (HUD) بعد تغير البيانات" },
+            { id: "noResponse", label: "الزر أو التحكم لا يستجيب نهائياً", tech: "فشل عنصر التحكم في استدعاء معالج الحدث أو تحديث الحالة" },
+            { id: "wrongState", label: "البيانات أو النقاط أو الشاشة لا تتحدث", tech: "عدم تزامن الواجهة بعد تغير البيانات الأساسية" },
             { id: "crash", label: "التطبيق يعلق أو يبطئ أو ينهار", tech: "حدوث استثناء غير معالج أو حلقة مفرغة أو بطء شديد في الأداء" },
-            { id: "layoutBroken", label: "التنسيق مكسور أو مقصوص على الشاشة", tech: "تداخل العناصر البصرية أو خروجها عن حدود الشاشة في بعض المقاسات" }
+            { id: "layoutBroken", label: "التنسيق مكسور أو مقصوص على الشاشة", tech: "تداخل العناصر البصرية أو خروجها عن حدود الشاشة" }
           ]
         }
       },
@@ -787,26 +1076,26 @@ window.PROMPT_BUILDER_DATA = {
         multi: false,
         en: {
           question: "What should happen instead?",
-          hint: "Choose the expected result or type your own.",
-          placeholder: "e.g., It should immediately start the level and reset the score to 0.",
+          hint: "Choose the right outcome or type your exact expectation.",
+          placeholder: "e.g., It should fall back to copying the link and show 'Link copied!'.",
           promptLabel: "Expected Behavior",
           choices: [
-            { id: "instantAction", label: "Trigger the action immediately & reliably", tech: "Invoke the target handler deterministically on both mouse and touch input with immediate feedback" },
+            { id: "instantAction", label: "Trigger the action reliably every time", tech: "Invoke the target handler deterministically on both mouse and touch input with clear feedback" },
             { id: "syncState", label: "Update the screen/HUD accurately right away", tech: "Synchronize state and re-render the affected UI/HUD immediately on every state change" },
-            { id: "smoothPerf", label: "Run smoothly without freezing or errors", tech: "Execute cleanly with defensive null/bounds checks and smooth, non-blocking performance" },
-            { id: "cleanLayout", label: "Fit cleanly on both phones and desktop", tech: "Render with clean responsive alignment and zero horizontal overflow across viewports" }
+            { id: "smoothPerf", label: "Run smoothly with defensive error guards", tech: "Execute cleanly with defensive null/bounds checks and non-blocking performance" },
+            { id: "cleanLayout", label: "Fit cleanly with zero overflow on all screens", tech: "Render with clean responsive alignment and zero horizontal overflow across viewports" }
           ]
         },
         ar: {
           question: "ماذا يجب أن يحدث بدلاً من ذلك؟",
           hint: "اختر النتيجة الصحيحة المتوقعة أو اكتبها بنفسك.",
-          placeholder: "مثال: يجب أن يبدأ المستوى فوراً ويعيد النقاط إلى 0.",
+          placeholder: "مثال: يجب أن ينسخ الرابط تلقائياً ويعرض 'تم نسخ الرابط!'.",
           promptLabel: "السلوك الصحيح المتوقع",
           choices: [
-            { id: "instantAction", label: "تنفيذ الإجراء فوراً وبموثوقية", tech: "تشغيل الحدث المطلوب بدقة مع الماوس واللمس مع استجابة بصرية فورية" },
+            { id: "instantAction", label: "تنفيذ الإجراء بموثوقية في كل مرة", tech: "تشغيل الحدث المطلوب بدقة مع الماوس واللمس مع استجابة واضحة" },
             { id: "syncState", label: "تحديث الشاشة أو النقاط بدقة وفوراً", tech: "مزامنة الحالة وإعادة رسم الواجهة المتأثرة فور حدوث أي تغيير" },
-            { id: "smoothPerf", label: "العمل بسلاسة بدون تعليق أو أخطاء", tech: "تنفيذ الكود بسلاسة مع فحوصات دفاعية (Guards) تمنع الانهيار أو التجمّد" },
-            { id: "cleanLayout", label: "الظهور بشكل سليم على الجوال والكمبيوتر", tech: "عرض متجاوب ومنظم بدون أي قص أو تمرير أفقي على جميع الشاشات" }
+            { id: "smoothPerf", label: "العمل بسلاسة مع حماية من الأخطاء", tech: "تنفيذ الكود بسلاسة مع فحوصات دفاعية تمنع الانهيار أو التجمّد" },
+            { id: "cleanLayout", label: "الظهور بشكل سليم بدون قص على كل الشاشات", tech: "عرض متجاوب ومنظم بدون أي تمرير أفقي على جميع الشاشات" }
           ]
         }
       },
@@ -815,85 +1104,59 @@ window.PROMPT_BUILDER_DATA = {
         optional: false,
         multi: false,
         en: {
-          question: "When does this bug happen?",
-          hint: "Pick when you see it or write numbered steps.",
-          placeholder: "e.g., 1. Open game on phone. 2. Collect a coin. 3. Score stays at 0.",
-          promptLabel: "Reproduction Conditions",
+          question: "When does it happen & any clues?",
+          hint: "Pick when you see it or paste any console error/steps.",
+          placeholder: "e.g., Happens every time on iPhone Safari after refreshing.",
+          promptLabel: "Reproduction & Clues",
           choices: [
-            { id: "always", label: "Every time I click or trigger it", tech: "Reproduces 100% consistently on every user trigger" },
+            { id: "always", label: "Every time I trigger it", tech: "Reproduces 100% consistently on every user trigger" },
             { id: "mobileOnly", label: "Only on phones / small screens", tech: "Reproduces specifically on mobile viewports or touch devices" },
             { id: "afterReload", label: "After refreshing or restarting", tech: "Reproduces after page reload or state re-initialization" },
-            { id: "sometimes", label: "Only after certain actions or edge cases", tech: "Reproduces intermittently under specific sequence or edge-case inputs" }
+            { id: "sometimes", label: "Only in certain edge cases", tech: "Reproduces under specific sequence or edge-case inputs" }
           ]
         },
         ar: {
-          question: "متى يحدث هذا الخطأ؟",
-          hint: "اختر متى يظهر أو اكتب خطوات التكرار.",
-          placeholder: "مثال: 1. افتح اللعبة من الجوال. 2. اجمع عملة. 3. تبقى النقاط 0.",
-          promptLabel: "شروط تكرار المشكلة",
+          question: "متى يحدث الخطأ وهل هناك أي أدلة؟",
+          hint: "اختر متى يظهر أو الصق رسالة خطأ أو خطوات التكرار.",
+          placeholder: "مثال: يحدث في كل مرة على متصفح الجوال بعد التحديث.",
+          promptLabel: "شروط التكرار والأدلة",
           choices: [
-            { id: "always", label: "في كل مرة أضغط أو أجرب فيها", tech: "يتكرر الخطأ بنسبة 100% عند كل محاولة تشغيل" },
+            { id: "always", label: "في كل مرة أجرب فيها", tech: "يتكرر الخطأ بنسبة 100% عند كل محاولة تشغيل" },
             { id: "mobileOnly", label: "فقط على الجوال / الشاشات الصغيرة", tech: "يظهر الخلل تحديداً على شاشات الهواتف أو أجهزة اللمس" },
             { id: "afterReload", label: "بعد تحديث الصفحة أو إعادة التشغيل", tech: "يحدث بعد إعادة تحميل الصفحة أو إعادة تهيئة الحالة" },
-            { id: "sometimes", label: "أحياناً بعد خطوات أو حالات معينة", tech: "يحدث في حالات حدية أو تسلسل محدد من المدخلات" }
-          ]
-        }
-      },
-      {
-        id: "bugPolish",
-        optional: true,
-        multi: true,
-        en: {
-          question: "Want any extra polish or safety checks alongside the fix?",
-          hint: "Optional — pick any extras to perfect it, or Skip.",
-          placeholder: "e.g., Also show a clear error toast if something fails.",
-          promptLabel: "Additional Polish & Safeguards",
-          choices: [
-            { id: "userFeedback", label: "Show clear feedback / error message", tech: "Display clear, user-friendly feedback or error messaging when invalid states occur" },
-            { id: "guard", label: "Add guards so it won't break again", tech: "Add defensive null/type guards and boundary checks to prevent regression" },
-            { id: "uiPolish", label: "Polish button & mobile tap feel", tech: "Ensure interactive controls have accessible focus states and 44px+ mobile touch targets" }
-          ]
-        },
-        ar: {
-          question: "هل تريد أي تحسينات إضافية أو حماية مع الإصلاح؟",
-          hint: "اختياري — اختر ما يناسبك أو اضغط تخطي.",
-          placeholder: "مثال: إظهار رسالة تنبيه واضحة للمستخدم عند حدوث خطأ.",
-          promptLabel: "تحسينات وحماية إضافية",
-          choices: [
-            { id: "userFeedback", label: "إظهار رسالة واضحة للمستخدم", tech: "عرض رسائل تنبيه واضحة ومفهومة للمستخدم عند حدوث حالة غير صالحة" },
-            { id: "guard", label: "إضافة حماية تمنع تكرار العطل", tech: "إضافة فحوصات دفاعية لمنع تكرار هذا الخطأ مستقبلاً" },
-            { id: "uiPolish", label: "تحسين ملمس الأزرار على الجوال", tech: "ضمان وضوح حالة التركيز ومقاس لمس لا يقل عن 44px للأزرار" }
+            { id: "sometimes", label: "فقط في حالات معينة", tech: "يحدث في حالات حدية أو تسلسل محدد من المدخلات" }
           ]
         }
       }
     ],
 
+    // 6. Pure Visual / Layout / Color Design Change (3 focused design questions)
     design: [
       {
         id: "target",
         optional: false,
         multi: true,
         en: {
-          question: "Which parts of the screen do you want to perfect?",
-          hint: "Select one or more areas, or type a custom section.",
-          placeholder: "e.g., The game over overlay and restart button.",
+          question: "Which exact part of the screen are we updating?",
+          hint: "Pick only the areas you want restyled so everything else stays consistent.",
+          placeholder: "e.g., Only the background and the header buttons.",
           promptLabel: "Target UI Areas",
           choices: [
-            { id: "wholePage", label: "Overall page look & color theme", tech: "Global page theme tokens, surface colors, and overall visual cohesion" },
-            { id: "header", label: "Top bar / navigation menu", tech: "Top navigation header layout, alignment, and action controls" },
-            { id: "cards", label: "Cards, buttons & form inputs", tech: "Interactive cards, form controls, border radii, elevation, and button hierarchy" },
+            { id: "wholePage", label: "Overall page colors & theme", tech: "Global page theme tokens, surface colors, and overall visual cohesion" },
+            { id: "header", label: "Top bar / navigation header", tech: "Top navigation header layout, alignment, and action controls" },
+            { id: "cards", label: "Cards, text boxes & buttons", tech: "Interactive cards, inputs, border radii, elevation, and button hierarchy" },
             { id: "hudMenu", label: "Game menu / HUD / overlays", tech: "Game title menu, HUD readability, and overlay panel styling" }
           ]
         },
         ar: {
-          question: "ما الأجزاء التي تريد إتقان تصميمها؟",
-          hint: "اختر جزءاً أو أكثر، أو اكتب القسم المحدد.",
-          placeholder: "مثال: شاشة نهاية اللعبة وزر إعادة المحاولة.",
+          question: "ما الجزء المحدد من الشاشة الذي سنعدّل تصميمه؟",
+          hint: "اختر الأجزاء المطلوبة فقط ليحافظ الباقي على تناسقه.",
+          placeholder: "مثال: الخلفية وأزرار الشريط العلوي فقط.",
           promptLabel: "أجزاء الواجهة المستهدفة",
           choices: [
-            { id: "wholePage", label: "المظهر العام وألوان الموقع بالكامل", tech: "تحديث متغيرات الألوان العامة وتناسق الخلفيات والهوية البصرية" },
+            { id: "wholePage", label: "الألوان العامة ومظهر الصفحة", tech: "تحديث متغيرات الألوان العامة وتناسق الخلفيات والهوية البصرية" },
             { id: "header", label: "الشريط العلوي / قائمة التنقل", tech: "تحسين ترتيب ومحاذاة الشريط العلوي وأزرار التنقل" },
-            { id: "cards", label: "البطاقات والأزرار وحقول الإدخال", tech: "تحسين تناسق البطاقات والأزرار والحدود والظلال وحقول الكتابة" },
+            { id: "cards", label: "البطاقات ومربعات النص والأزرار", tech: "تحسين تناسق البطاقات وحقول الإدخال والأزرار والحدود" },
             { id: "hudMenu", label: "قائمة اللعبة / واجهة اللعب (HUD)", tech: "تطوير وضوح قائمة اللعبة وواجهة النقاط والنوافذ المنبثقة" }
           ]
         }
@@ -903,56 +1166,27 @@ window.PROMPT_BUILDER_DATA = {
         optional: false,
         multi: true,
         en: {
-          question: "Which design upgrades do you want?",
-          hint: "Pick all the visual styles you want combined, or type custom details.",
-          placeholder: "e.g., Pure white background, soft shadows, and electric blue primary buttons.",
-          promptLabel: "Visual & Design Upgrades",
+          question: "What specific visual changes do you want?",
+          hint: "Pick the exact look you want applied, or type custom colors/spacing.",
+          placeholder: "e.g., Remove outer card borders and keep only crisp text boxes.",
+          promptLabel: "Specific Visual Upgrades",
           choices: [
-            { id: "whiteClean", label: "Crisp all-white & minimal look", tech: "Use a pure white (#ffffff) surface palette with subtle neutral borders and generous whitespace" },
-            { id: "darkMode", label: "Add / polish Dark Mode", tech: "Implement a high-contrast dark theme with semantic CSS custom properties and persistent toggle" },
-            { id: "spacing", label: "Better spacing, alignment & typography", tech: "Apply a consistent spacing scale, crisp typographic hierarchy, and clean grid alignment" },
-            { id: "animations", label: "Smooth hover & transition animations", tech: "Add subtle micro-interactions and smooth 150–250ms transitions on interactive elements" },
-            { id: "contrast", label: "High contrast & larger readable buttons", tech: "Upgrade color contrast to WCAG AA+ and enforce comfortable 44px+ button targets" }
+            { id: "whiteClean", label: "Crisp all-white & open minimal canvas", tech: "Use a pure white (#ffffff) open canvas with minimal chrome and generous whitespace" },
+            { id: "darkMode", label: "Sleek Dark Mode polish", tech: "Refine dark theme surfaces, subtle borders, and high-contrast typography" },
+            { id: "spacing", label: "Cleaner spacing, alignment & typography", tech: "Apply a consistent spacing scale, crisp typographic hierarchy, and clean alignment" },
+            { id: "contrast", label: "Higher contrast & larger readable buttons", tech: "Upgrade color contrast to WCAG AA+ and enforce comfortable 44px+ button targets" }
           ]
         },
         ar: {
-          question: "ما التحسينات البصرية والتصميمية التي تريدها؟",
-          hint: "اختر كل اللمسات التي تريد دمجها، أو اكتب تفاصيلك الخاصة.",
-          placeholder: "مثال: خلفية بيضاء نقية، ظلال خفيفة، وأزرار رئيسية باللون الأزرق.",
-          promptLabel: "التحسينات البصرية والتصميمية",
+          question: "ما التغييرات البصرية المحددة التي تريدها؟",
+          hint: "اختر التعديلات المطلوبة أو اكتب ألواناً ومسافات محددة.",
+          placeholder: "مثال: إزالة الصناديق الخارجية والإبقاء على مربعات النص فقط.",
+          promptLabel: "التغييرات البصرية المحددة",
           choices: [
-            { id: "whiteClean", label: "مظهر أبيض نقي وبسيط", tech: "استخدام خلفية بيضاء نقية (#ffffff) مع حدود هادئة ومساحات بيضاء مريحة" },
-            { id: "darkMode", label: "إضافة أو تحسين الوضع الداكن", tech: "توفير وضع داكن عالي التباين باستخدام متغيرات CSS وحفظ تفضيل المستخدم" },
-            { id: "spacing", label: "ترتيب المسافات والمحاذاة والخطوط", tech: "تطبيق نظام مسافات متسق وتدرج خطوط واضح ومحاذاة دقيقة للعناصر" },
-            { id: "animations", label: "حركات ناعمة وتأثيرات عند التمرير", tech: "إضافة حركات دقيقة وانتقالات سلسة (150–250ms) عند التفاعل مع العناصر" },
-            { id: "contrast", label: "تباين عالٍ وأزرار أكبر وأوضح", tech: "رفع تباين الألوان لسهولة القراءة مع أزرار واضحة لا يقل ارتفاعها عن 44px" }
-          ]
-        }
-      },
-      {
-        id: "designFeatures",
-        optional: true,
-        multi: true,
-        en: {
-          question: "Any interactive features to add while perfecting the design?",
-          hint: "Optional — add small UX upgrades, or Skip.",
-          placeholder: "e.g., Add a live preview badge when changing colors.",
-          promptLabel: "Interactive UX Enhancements",
-          choices: [
-            { id: "themeSwitch", label: "Dark / Light mode switch", tech: "Include an accessible theme toggle button persisted in localStorage" },
-            { id: "toast", label: "Instant confirmation feedback", tech: "Show subtle inline confirmation states on button actions (e.g., Copied / Saved)" },
-            { id: "keyboard", label: "Keyboard focus & shortcut polish", tech: "Ensure crisp :focus-visible rings and smooth keyboard navigation" }
-          ]
-        },
-        ar: {
-          question: "هل تريد إضافة أي ميزات تفاعلية أثناء تحسين التصميم؟",
-          hint: "اختياري — أضف تحسينات تجربة مستخدم أو اضغط تخطي.",
-          placeholder: "مثال: إظهار معاينة فورية عند تغيير الألوان.",
-          promptLabel: "تحسينات تفاعلية لتجربة المستخدم",
-          choices: [
-            { id: "themeSwitch", label: "زر التبديل بين الوضع الفاتح والداكن", tech: "إضافة زر تبديل مظهر يحفظ اختيار المستخدم تلقائياً في المتصفح" },
-            { id: "toast", label: "رسالة تأكيد فورية عند الضغط", tech: "إظهار حالة تأكيد فورية وواضحة عند تنفيذ الإجراءات (مثل تم النسخ أو تم الحفظ)" },
-            { id: "keyboard", label: "دعم التنقل والتركيز بلوحة المفاتيح", tech: "تحسين مؤشرات التركيز (:focus-visible) وسهولة التنقل بلوحة المفاتيح" }
+            { id: "whiteClean", label: "مظهر أبيض نقي ومفتوح بدون صناديق زائدة", tech: "استخدام خلفية بيضاء نقية ومفتوحة مع إزالة الصناديق غير الضرورية" },
+            { id: "darkMode", label: "تحسين مظهر الوضع الداكن", tech: "صقل خلفيات الوضع الداكن والحدود الهادئة وتباين الخطوط" },
+            { id: "spacing", label: "ترتيب المسافات والمحاذاة والخطوط", tech: "تطبيق نظام مسافات متسق وتدرج خطوط واضح ومحاذاة دقيقة" },
+            { id: "contrast", label: "تباين أعلى وأزرار أكبر وأوضح", tech: "رفع تباين الألوان لسهولة القراءة مع أزرار مريحة بارتفاع 44px+" }
           ]
         }
       },
@@ -962,24 +1196,24 @@ window.PROMPT_BUILDER_DATA = {
         multi: false,
         en: {
           question: "How should it adapt on phones vs. desktop?",
-          hint: "Choose your responsive layout behavior or type custom rules.",
-          placeholder: "e.g., 1 column on phones, 3 columns on desktop, sticky bottom action bar.",
+          hint: "Choose your responsive behavior or type custom rules.",
+          placeholder: "e.g., Stack into 1 column on phones with full-width primary buttons.",
           promptLabel: "Responsive Breakpoint Behavior",
           choices: [
-            { id: "stack", label: "Stack into 1 column on phones, multi-column on desktop", tech: "Use a single-column stacked layout on mobile (≤640px) expanding to a multi-column grid on desktop" },
-            { id: "fullButtons", label: "Full-width easy-to-tap buttons on phones", tech: "Make primary CTA buttons full-width (≥46px height) on narrow mobile screens for thumb reachability" },
-            { id: "compact", label: "Keep the same clean card layout, scaled cleanly", tech: "Preserve a centered card container with fluid padding and zero horizontal overflow down to 360px" }
+            { id: "stack", label: "1 column on phones, multi-column on desktop", tech: "Use a single-column stacked layout on mobile (≤640px) expanding to a multi-column grid on desktop" },
+            { id: "fullButtons", label: "Full-width easy-to-tap buttons on phones", tech: "Make primary CTA buttons full-width (≥46px height) on narrow mobile screens" },
+            { id: "compact", label: "Keep the same centered layout, scaled cleanly", tech: "Preserve a centered container with fluid padding and zero horizontal overflow down to 360px" }
           ]
         },
         ar: {
           question: "كيف يجب أن يتجاوب على الجوال مقارنة بالكمبيوتر؟",
           hint: "اختر أسلوب التجاوب المناسب أو اكتب قواعدك الخاصة.",
-          placeholder: "مثال: عمود واحد على الجوال و3 أعمدة على الكمبيوتر.",
+          placeholder: "مثال: عمود واحد على الجوال مع أزرار بعرض كامل.",
           promptLabel: "سلوك التجاوب بين الجوال والكمبيوتر",
           choices: [
             { id: "stack", label: "عمود واحد على الجوال وعدة أعمدة على الكمبيوتر", tech: "اعتماد عمود واحد متراص على الجوال (≤640px) وشبكة متعددة الأعمدة على الكمبيوتر" },
             { id: "fullButtons", label: "أزرار بعرض كامل سهلة الضغط على الجوال", tech: "جعل الأزرار الرئيسية بعرض كامل وارتفاع مريح (≥46px) على شاشات الهواتف" },
-            { id: "compact", label: "نفس البطاقة المنظمة بحجم متناسب مع الشاشة", tech: "الحفاظ على بطاقة متمركزة بحواف مرنة دون أي تمرير أفقي حتى عرض 360px" }
+            { id: "compact", label: "نفس التخطيط المتمركز بحجم متناسب مع الشاشة", tech: "الحفاظ على تخطيط متمركز بحواف مرنة دون أي تمرير أفقي حتى عرض 360px" }
           ]
         }
       }
@@ -1107,8 +1341,22 @@ window.PROMPT_BUILDER_DATA = {
     }
   ],
 
-  // Auto-detection rules (determines Bug Fix vs Design Change vs New Feature from user text)
+  // Auto-detection rules (determines exact intent: scratch, animation, gameMechanic, bug, design, feature)
   classifier: {
+    scratch: [
+      "from scratch", "from 0", "from zero", "brand new app", "brand new website", "brand new game",
+      "build a website", "build an app", "build a game", "create a website", "create an app", "create a game",
+      "make a website", "make an app", "make a game", "new app", "new website", "new game",
+      "landing page", "portfolio site", "todo app", "habit tracker", "platformer game", "web app",
+      "من الصفر", "موقع جديد", "تطبيق جديد", "لعبة جديدة", "ابن موقع", "ابني موقع", "أنشئ موقع",
+      "انشئ موقع", "ابن تطبيق", "ابني تطبيق", "أنشئ تطبيق", "اصنع لعبة", "ابن لعبة"
+    ],
+    animation: [
+      "animation", "animations", "animate", "animated", "animating", "motion", "transition",
+      "transitions", "hover effect", "orb", "orbs", "glow", "particles", "parallax", "fade",
+      "slide in", "bounce", "keyframe", "keyframes", "floating", "drift", "drifting",
+      "أنيميشن", "انيميشن", "حركة", "حركات", "متحرك", "متحركة", "انتقال", "انتقالات", "توهج", "جسيمات"
+    ],
     bug: [
       "fix", "bug", "broken", "error", "crash", "crashes", "crashing", "freeze", "freezes",
       "glitch", "stuck", "doesn't work", "doesnt work", "does not work", "not working",

@@ -21,12 +21,18 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Full-screen animated ambient background layer (warm beige in Light Mode, accent glow in Dark Mode) -->
+  <!-- Full-screen animated ambient orbs (scroll-reactive parallax + size & speed controls) -->
   <div class="ambient-bg" aria-hidden="true">
-    <span class="ambient-orb ambient-orb--1"></span>
-    <span class="ambient-orb ambient-orb--2"></span>
-    <span class="ambient-orb ambient-orb--3"></span>
-    <span class="ambient-orb ambient-orb--4"></span>
+    <div class="orb-layer" data-depth="0.24" data-drift="0.08"><span class="ambient-orb ambient-orb--1"></span></div>
+    <div class="orb-layer" data-depth="-0.30" data-drift="-0.10"><span class="ambient-orb ambient-orb--2"></span></div>
+    <div class="orb-layer" data-depth="0.34" data-drift="-0.07"><span class="ambient-orb ambient-orb--3"></span></div>
+    <div class="orb-layer" data-depth="-0.22" data-drift="0.11"><span class="ambient-orb ambient-orb--4"></span></div>
+    <div class="orb-layer" data-depth="0.28" data-drift="0.09"><span class="ambient-orb ambient-orb--5"></span></div>
+    <div class="orb-layer" data-depth="-0.36" data-drift="-0.08"><span class="ambient-orb ambient-orb--6"></span></div>
+    <div class="orb-layer" data-depth="0.20" data-drift="-0.12"><span class="ambient-orb ambient-orb--7"></span></div>
+    <div class="orb-layer" data-depth="-0.26" data-drift="0.07"><span class="ambient-orb ambient-orb--8"></span></div>
+    <div class="orb-layer" data-depth="0.32" data-drift="-0.09"><span class="ambient-orb ambient-orb--9"></span></div>
+    <div class="orb-layer" data-depth="-0.18" data-drift="0.10"><span class="ambient-orb ambient-orb--10"></span></div>
   </div>
 
   <div class="app-shell">
@@ -119,6 +125,10 @@
         <div class="motion-picker">
           <span id="motion-label" class="accent-label">Glow</span>
           <div id="motion-speeds" class="motion-speeds" role="radiogroup" aria-labelledby="motion-label"></div>
+        </div>
+        <div class="motion-picker">
+          <span id="orb-size-label" class="accent-label">Orbs</span>
+          <div id="orb-sizes" class="motion-speeds" role="radiogroup" aria-labelledby="orb-size-label"></div>
         </div>
         <div class="accent-picker">
           <span id="accent-label" class="accent-label">Accent</span>

@@ -197,18 +197,101 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle studio glow in Dark Mode only (Light Mode stays pure crisp white) */
-html[data-theme="dark"] body::before {
+/* Animated Ambient Studio Glows (Warm Beige in Light Mode, Accent Glow in Dark Mode) */
+:root {
+  --glow-duration: 11s;
+  --glow-light-a: rgba(226, 204, 170, 0.52);
+  --glow-light-b: rgba(240, 226, 202, 0.48);
+}
+
+html[data-motion="slow"] {
+  --glow-duration: 22s;
+}
+
+html[data-motion="normal"] {
+  --glow-duration: 11s;
+}
+
+html[data-motion="fast"] {
+  --glow-duration: 4.2s;
+}
+
+body::before,
+body::after {
   content: "";
   position: fixed;
-  top: -180px;
-  inset-inline-end: -140px;
-  width: 520px;
-  height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
+  transition: background 0.35s ease, opacity 0.35s ease;
+}
+
+/* Primary floating orb (top-end) */
+body::before {
+  top: -150px;
+  inset-inline-end: -120px;
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, var(--glow-light-a) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: glowDriftA var(--glow-duration) ease-in-out infinite alternate;
+}
+
+/* Secondary floating orb (bottom-start) */
+body::after {
+  bottom: -180px;
+  inset-inline-start: -140px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, var(--glow-light-b) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: glowDriftB calc(var(--glow-duration) * 1.25) ease-in-out infinite alternate;
+}
+
+/* Dark Mode uses the active Accent color for the moving glow */
+html[data-theme="dark"] body::before {
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+}
+
+html[data-theme="dark"] body::after {
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 72%);
+  opacity: 0.7;
+}
+
+html[data-motion="off"] body::before,
+html[data-motion="off"] body::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes glowDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-110px, 75px, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-45px, 145px, 0) scale(0.95);
+  }
+}
+
+@keyframes glowDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(115px, -70px, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(55px, -135px, 0) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
 }
 
 .app-shell {
@@ -389,10 +472,44 @@ html[data-theme="dark"] .brand-mark {
   color: var(--text-secondary);
 }
 
+.studio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.motion-picker,
 .accent-picker {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+}
+
+.motion-speeds {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.motion-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.motion-btn[aria-checked="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .accent-label {
@@ -969,6 +1086,99 @@ html[data-theme="dark"] .brand-mark {
   display: block;
   font-weight: 700;
   margin-bottom: 2px;
+}
+
+.warning-action-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--warn-border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.warning-action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Split Prompts Panel (v1.1) */
+.split-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--accent-border);
+  background: var(--surface-subtle);
+}
+
+.split-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.split-panel-title {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.split-panel-hint {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.split-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.split-card {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.split-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.split-card-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.split-card-text {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.split-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .word-pill {

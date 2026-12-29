@@ -265,6 +265,18 @@ window.PROMPT_BUILDER_DATA = {
           "List any tunable constants or configuration options clearly at the top so they are easy to adjust.",
           "End with 2–3 concrete test steps I can run right away to verify everything works."
         ],
+        realismNoFile: [
+          "**Environment & Lighting:** Upgrade the environment with layered surface/terrain detail, soft directional shadows, subtle atmospheric fog, and natural lighting contrast.",
+          "**Grass & Foliage:** Add lightweight, wind-animated grass and foliage with natural height/density variation and smooth sway.",
+          "**Animations & Motion:** Replace stiff or snapped movement with smooth acceleration/deceleration curves, blended animation transitions (idle/walk/run/jump), and subtle weight/landing feedback."
+        ],
+        realismByFileArea: {
+          animations: "**Weakest Realism Area (Animations & Motion):** Based on the attached file, upgrade stiff or snapped movement/animation logic with smooth acceleration/deceleration curves, animation state blending, natural weight/inertia, and grounded landing feedback.",
+          lighting: "**Weakest Realism Area (Lighting & Materials):** Based on the attached file, replace flat colors/basic shading with PBR materials (roughness/metallic), soft directional shadows, ambient occlusion, and natural lighting depth.",
+          environment: "**Weakest Realism Area (Environment & Grass):** Based on the attached file, enrich the ground/world with layered surface textures, wind-swaying instanced grass/foliage, subtle terrain variation, and atmospheric distance fog.",
+          physics: "**Weakest Realism Area (Physics & Impact Feel):** Based on the attached file, add realistic momentum, surface friction/drag, grounded collision response, and subtle dust/impact feedback.",
+          generic: "**Weakest Realism Area (Inspect Attached File):** Inspect the attached file first, identify the least realistic element (such as stiff animations, flat lighting/materials, or sparse environment/grass), and focus the realism upgrade there."
+        },
         taskTypeLabels: {
           scratch: "new project from scratch",
           animation: "animation & motion implementation",
@@ -596,6 +608,18 @@ window.PROMPT_BUILDER_DATA = {
           "اذكر أي ثوابت أو إعدادات قابلة للتعديل بوضوح في أعلى الكود لتسهيل ضبطها.",
           "اختم بـ 2–3 خطوات اختبار عملية وسريعة لأتأكد فوراً أن كل شيء يعمل بنجاح."
         ],
+        realismNoFile: [
+          "**البيئة والإضاءة:** تطوير البيئة بتفاصيل أرضية متعددة الطبقات وظلال اتجاهية ناعمة وضباب جوي خفيف وتباين إضاءة طبيعي.",
+          "**العشب والنباتات:** إضافة عشب ونباتات خفيفة الأداء تتحرك بنعومة مع الرياح وتفاوت طبيعي في الكثافة والارتفاع.",
+          "**الأنيميشن والحركة:** استبدال الحركة الجامدة بمنحنيات تسارع وتباطؤ سلسة، ودمج انتقالات الأنيميشن (وقوف/مشي/ركض/قفز) مع إحساس طبيعي بالوزن والهبوط."
+        ],
+        realismByFileArea: {
+          animations: "**أضعف نقطة في الواقعية (الأنيميشن والحركة):** بناءً على الملف المرفق، طوّر منطق الحركة والأنيميشن الجامد بإضافة منحنيات تسارع/تباطؤ سلسة ودمج الحالات وإحساس واقعي بالوزن والهبوط.",
+          lighting: "**أضعف نقطة في الواقعية (الإضاءة والخامات):** بناءً على الملف المرفق، استبدل الألوان المسطحة بخامات PBR (خشونة/انعكاس) وظلال اتجاهية ناعمة وعمق إضاءة طبيعي.",
+          environment: "**أضعف نقطة في الواقعية (البيئة والعشب):** بناءً على الملف المرفق، طوّر الأرضية والعالم بخامات متعددة الطبقات وعشب يتحرك مع الرياح وتباين طبيعي في التضاريس وضباب مسافة خفيف.",
+          physics: "**أضعف نقطة في الواقعية (الفيزياء والتأثير):** بناءً على الملف المرفق، أضف زخماً واقعياً واحتكاكاً للأسطح واستجابة اصطدام دقيقة ومؤثرات غبار/ارتطام خفيفة.",
+          generic: "**أضعف نقطة في الواقعية (فحص الملف المرفق):** افحص الملف المرفق أولاً، حدّد أقل جزء واقعية (مثل الأنيميشن الجامد أو الإضاءة المسطحة أو قلة تفاصيل البيئة والعشب)، وركّز التطوير الواقعي عليه."
+        },
         taskTypeLabels: {
           scratch: "بناء مشروع جديد من الصفر",
           animation: "نظام حركة وأنيميشن",
@@ -1463,10 +1487,12 @@ window.PROMPT_BUILDER_DATA = {
       "hitbox", "collision", "raycast", "sprite", "physics", "gravity", "platform", "platformer",
       "camera", "spawn", "respawn", "checkpoint", "ragdoll", "inventory", "loot", "quest",
       "unity", "godot", "roblox", "unreal", "canvas", "fps", "rpg", "multiplayer", "pvp",
+      "realistic", "realism", "photorealistic", "grass", "terrain", "foliage", "lighting", "shadows",
       "لعبة", "اللعبة", "لاعب", "اللاعب", "شخصية", "الشخصية", "عدو", "أعداء", "وحش", "سلاح",
       "قفز", "قفزة", "جري على الجدار", "الجري على الجدران", "حركة", "الحركة", "اندفاع", "داش",
       "تزحلق", "انزلاق", "تسلق", "ركض", "باركور", "طيران", "سباحة", "مراوغة", "هجوم", "قتال",
-      "إطلاق نار", "تصويب", "مستوى", "نقاط", "عملات", "صحة", "طاقة", "اصطدام", "فيزياء", "جاذبية", "كاميرا"
+      "إطلاق نار", "تصويب", "مستوى", "نقاط", "عملات", "صحة", "طاقة", "اصطدام", "فيزياء", "جاذبية", "كاميرا",
+      "واقعي", "واقعية", "عشب", "تضاريس", "إضاءة", "ظلال"
     ],
     uiKeywords: [
       "ui", "ux", "menu", "hud", "screen", "button", "buttons", "color", "colors", "colour",
@@ -1511,6 +1537,8 @@ window.PROMPT_BUILDER_DATA = {
       [/\bbigger\s+buttons\b/gi, "larger interactive controls (minimum 44px touch targets)"],
 
       // Game-dev upgrades (strictly matched to each specific mechanic — zero cross-feature leakage)
+      [/\bmake\s+(?:it|the\s+game|my\s+game|this)\s+(?:more\s+)?realistic\b/gi, "upgrade the visual, environmental, and animation realism while maintaining smooth playable frame rates"],
+      [/\b(?:more\s+)?realistic\b|\bphotorealistic\b|\blifelike\b/gi, "visually realistic and grounded with natural lighting, detail, and fluid motion"],
       [/\bwall[\s-]?climbing\b|\bwall[\s-]?climb\b/gi, "a wall-climbing movement state with climbable-wall detection, vertical climb velocity, and clean dismount"],
       [/\bwall[\s-]?running\b|\bwall[\s-]?run\b/gi, "a wall-running movement state with lateral wall detection, reduced wall gravity, and wall-jump exit impulse"],
       [/\b(?:a\s+)?double\s+jump\b/gi, "a double-jump mechanic that allows one extra midair jump and resets when touching the ground"],

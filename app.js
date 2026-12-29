@@ -29,13 +29,17 @@
   const savedMotion = safeGetStorage("promptBuilderMotion");
   const validMotions = ["off", "slow", "normal", "fast"];
   const initialMotion = validMotions.indexOf(savedMotion) !== -1 ? savedMotion : "normal";
+  const savedOrbSize = safeGetStorage("promptBuilderOrbSize");
+  const validOrbSizes = ["tiny", "small", "medium", "large"];
+  const initialOrbSize = validOrbSizes.indexOf(savedOrbSize) !== -1 ? savedOrbSize : "small";
 
   const state = {
     lang: initialLang,        // UI language: "en" or "ar"
     promptLang: initialLang,  // Output prompt language: "en" or "ar"
-    theme: initialTheme,      // "light" (all white + animated beige glow) | "dark"
+    theme: initialTheme,      // "light" (all white + animated beige orbs) | "dark"
     accent: initialAccent,    // "blue" | "emerald" | "violet" | "coral" | "mono"
     motion: initialMotion,    // "off" | "slow" | "normal" | "fast"
+    orbSize: initialOrbSize,  // "tiny" | "small" | "medium" | "large"
     soundOn: initialSound,    // Built-in Web Audio tactile sound effects
     step: "start",            // "start" | "question" | "result"
     idea: "",                 // User's rough idea
@@ -82,6 +86,9 @@
     vibeText: document.getElementById("vibe-text"),
     motionLabel: document.getElementById("motion-label"),
     motionSpeeds: document.getElementById("motion-speeds"),
+    orbSizeLabel: document.getElementById("orb-size-label"),
+    orbSizes: document.getElementById("orb-sizes"),
+    orbLayers: Array.from(document.querySelectorAll(".orb-layer")),
     accentLabel: document.getElementById("accent-label"),
     accentSwatches: document.getElementById("accent-swatches"),
 
@@ -908,12 +915,13 @@
   function render() {
     const t = DATA.ui[state.lang];
 
-    // Update page language, direction (LTR/RTL), theme (light/dark), accent, and glow motion speed
+    // Update page language, direction (LTR/RTL), theme (light/dark), accent, motion speed, and orb size
     el.html.lang = state.lang;
     el.html.dir = state.lang === "ar" ? "rtl" : "ltr";
     el.html.setAttribute("data-theme", state.theme);
     el.html.setAttribute("data-accent", state.accent);
     el.html.setAttribute("data-motion", state.motion);
+    el.html.setAttribute("data-orb-size", state.orbSize);
     document.title = t.appName + " — " + (state.lang === "ar" ? "أوامر واضحة للبرمجة" : "Clear Prompts for Vibecoders");
 
     // Top bar & footer
@@ -930,8 +938,9 @@
     el.soundIconOn.style.display = state.soundOn ? "block" : "none";
     el.soundIconOff.style.display = state.soundOn ? "none" : "block";
 
-    // Studio Vibe Bar (Glow motion speed + Accent swatches + witty micro-copy)
+    // Studio Vibe Bar (Glow motion speed + Orb size + Accent swatches + witty micro-copy)
     renderMotionControls();
+    renderOrbSizeControls();
     renderAccentSwatches();
     updateVibeStatus();
 
@@ -1495,6 +1504,51 @@
       el.motionSpeeds.appendChild(btn);
     });
   }
+
+  function renderOrbSizeControls() {
+    const t = DATA.ui[state.lang];
+    el.orbSizeLabel.textContent = t.orbSizeLabel;
+    el.orbSizes.innerHTML = "";
+
+    ["tiny", "small", "medium", "large"].forEach(function (sizeKey) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "motion-btn";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", state.orbSize === sizeKey ? "true" : "false");
+      btn.textContent = t.orbSizes[sizeKey];
+      btn.addEventListener("click", function () {
+        state.orbSize = sizeKey;
+        safeSetStorage("promptBuilderOrbSize", sizeKey);
+        el.html.setAttribute("data-orb-size", sizeKey);
+        playSound("tap");
+        renderOrbSizeControls();
+      });
+      el.orbSizes.appendChild(btn);
+    });
+  }
+
+  // Smooth scroll-reactive parallax for the 10 background orbs
+  let scrollTicking = false;
+  function updateOrbParallax() {
+    scrollTicking = false;
+    if (state.motion === "off") return;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    el.orbLayers.forEach(function (layer) {
+      const depth = parseFloat(layer.getAttribute("data-depth") || "0.2");
+      const drift = parseFloat(layer.getAttribute("data-drift") || "0.08");
+      const ty = Math.round(scrollY * depth * -1);
+      const tx = Math.round(Math.sin(scrollY * 0.008) * 38 * (drift * 10));
+      layer.style.transform = "translate3d(" + tx + "px, " + ty + "px, 0)";
+    });
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateOrbParallax);
+    }
+  }, { passive: true });
 
   function renderAccentSwatches() {
     const t = DATA.ui[state.lang];

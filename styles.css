@@ -957,7 +957,8 @@ html[data-theme="dark"] .brand-mark {
   border-radius: 999px;
 }
 
-.detected-pill--feature {
+.detected-pill--feature,
+.detected-pill--scratch {
   background: var(--type-feature-bg);
   color: var(--type-feature-fg);
 }
@@ -967,9 +968,15 @@ html[data-theme="dark"] .brand-mark {
   color: var(--type-bug-fg);
 }
 
-.detected-pill--design {
+.detected-pill--design,
+.detected-pill--animation {
   background: var(--type-design-bg);
   color: var(--type-design-fg);
+}
+
+.detected-pill--gameMechanic {
+  background: var(--ok-bg);
+  color: var(--ok-text);
 }
 
 /* Quick example chips */

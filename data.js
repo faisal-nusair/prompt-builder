@@ -21,6 +21,21 @@ window.PROMPT_BUILDER_DATA = {
       soundOnLabel: "Sound on",
       soundOffLabel: "Sound muted",
       accentLabel: "Accent",
+      motionLabel: "Glow",
+      motionSpeeds: {
+        off: "Off",
+        slow: "Slow",
+        normal: "Normal",
+        fast: "Fast"
+      },
+      shareBtn: "Share",
+      shareCopied: "Link copied!",
+      downloadBtn: "Download .md",
+      splitBtn: "Split into separate prompts",
+      splitPanelTitle: "Split into focused prompts",
+      splitPanelHint: "Run these one at a time for cleaner, bug-free results.",
+      splitUseBtn: "Use This One",
+      splitCloseBtn: "Hide",
       stepperStart: "Idea",
       stepperReady: "Prompt",
       vibe: {
@@ -258,6 +273,21 @@ window.PROMPT_BUILDER_DATA = {
       soundOnLabel: "الصوت مفعّل",
       soundOffLabel: "الصوت صامت",
       accentLabel: "اللون",
+      motionLabel: "الحركة",
+      motionSpeeds: {
+        off: "إيقاف",
+        slow: "بطيء",
+        normal: "عادي",
+        fast: "سريع"
+      },
+      shareBtn: "مشاركة",
+      shareCopied: "تم نسخ الرابط!",
+      downloadBtn: "تحميل .md",
+      splitBtn: "قسّمها إلى أوامر منفصلة",
+      splitPanelTitle: "تم التقسيم إلى أوامر مركّزة",
+      splitPanelHint: "نفّذ كل أمر على حدة للحصول على كود أنظف بدون أخطاء.",
+      splitUseBtn: "استخدم هذا الأمر",
+      splitCloseBtn: "إخفاء",
       stepperStart: "الفكرة",
       stepperReady: "الأمر",
       vibe: {

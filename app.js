@@ -485,6 +485,7 @@
     }
 
     if (q.id === "gameButton") {
+      if (wantsRealism() && !isMovementMechanic()) return true;
       return /\b(spacebar|space\s*bar|space\s*key|press\s+\w+|hold\s+\w+|with\s+(?:shift|space|ctrl|alt|tab|e|f|q|r|w|a|s|d)|left\s*click|right\s*click|touch\s*button|joystick)\b/i.test(lower) ||
         /(زر\s+(?:المسافة|shift|space|القفز)|عند\s+الضغط\s+على\s+\S+)/i.test(idea);
     }
@@ -873,6 +874,56 @@
   }
 
   /**
+   * Detects if the user is asking to make their game/app more "realistic".
+   */
+  function wantsRealism() {
+    const text = (state.idea || "").toLowerCase();
+    return /\b(realistic|realism|photorealistic|lifelike|look\s+real|more\s+real)\b/i.test(text) ||
+      /(واقعي|واقعية|حقيقي|حقيقية)/.test(state.idea || "");
+  }
+
+  /**
+   * Inspects the uploaded app/game file (name + contents) to guess the least realistic area
+   * when the user asks to "make it realistic".
+   */
+  function detectLeastRealisticAreaFromFile(file) {
+    if (!file) return null;
+    const sample = (file.name + "\n" + (file.textContent || "")).toLowerCase();
+
+    // Score which subsystem the uploaded file is mostly about
+    const scores = {
+      animations: 0,
+      lighting: 0,
+      environment: 0,
+      physics: 0
+    };
+
+    const patterns = {
+      animations: /\b(anim|animator|animation|walk|run|jump|idle|move|movement|player|character|controller|sprint|crouch|blend|lerp|transform\.position)\b/g,
+      lighting: /\b(light|lighting|shadow|material|meshbasicmaterial|shader|fillstyle|color|ambient|roughness|metallic|emissive|canvas)\b/g,
+      environment: /\b(terrain|ground|grass|foliage|tree|sky|fog|world|map|environment|scene|biome|chunk|water|plane)\b/g,
+      physics: /\b(rigidbody|gravity|velocity|collision|raycast|physics|force|impulse|friction|wheel|car|particle)\b/g
+    };
+
+    Object.keys(patterns).forEach(function (key) {
+      const matches = sample.match(patterns[key]);
+      if (matches) scores[key] = matches.length;
+    });
+
+    // Pick highest-scoring subsystem; fall back to generic file inspection if binary/empty
+    let bestKey = "generic";
+    let bestScore = 0;
+    Object.keys(scores).forEach(function (key) {
+      if (scores[key] > bestScore) {
+        bestScore = scores[key];
+        bestKey = key;
+      }
+    });
+
+    return bestScore > 0 ? bestKey : "generic";
+  }
+
+  /**
    * Detects the effective engine preset (from Start preset OR wizard gameEngine choice OR idea text).
    */
   function getEffectivePresetId() {
@@ -927,6 +978,21 @@
       reqItems.push(presetInfo.label + ": " + presetInfo.conventions[0]);
       if (isDetailed && presetInfo.conventions[1]) {
         reqItems.push(presetInfo.conventions[1]);
+      }
+    }
+
+    // Smart "Make it realistic" expansion:
+    // - If a file is uploaded, inspect it and target the least realistic area detected in that file.
+    // - If no file is uploaded, target environment, grass, and animations.
+    if (wantsRealism()) {
+      if (state.gameFile) {
+        const weakArea = detectLeastRealisticAreaFromFile(state.gameFile);
+        const areaLine = (p.realismByFileArea && p.realismByFileArea[weakArea]) || p.realismByFileArea.generic;
+        reqItems.push(areaLine);
+      } else if (p.realismNoFile) {
+        p.realismNoFile.forEach(function (line) {
+          reqItems.push(line);
+        });
       }
     }
 

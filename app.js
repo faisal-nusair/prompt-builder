@@ -26,12 +26,16 @@
   const initialAccent = validAccents.indexOf(savedAccent) !== -1 ? savedAccent : "blue";
   const savedSound = safeGetStorage("promptBuilderSound");
   const initialSound = savedSound === "off" ? false : true;
+  const savedMotion = safeGetStorage("promptBuilderMotion");
+  const validMotions = ["off", "slow", "normal", "fast"];
+  const initialMotion = validMotions.indexOf(savedMotion) !== -1 ? savedMotion : "normal";
 
   const state = {
     lang: initialLang,        // UI language: "en" or "ar"
     promptLang: initialLang,  // Output prompt language: "en" or "ar"
-    theme: initialTheme,      // "light" (all white) | "dark"
+    theme: initialTheme,      // "light" (all white + animated beige glow) | "dark"
     accent: initialAccent,    // "blue" | "emerald" | "violet" | "coral" | "mono"
+    motion: initialMotion,    // "off" | "slow" | "normal" | "fast"
     soundOn: initialSound,    // Built-in Web Audio tactile sound effects
     step: "start",            // "start" | "question" | "result"
     idea: "",                 // User's rough idea
@@ -59,6 +63,8 @@
     workspaceGrid: document.getElementById("workspace-grid"),
     appTitle: document.getElementById("app-title"),
     appTagline: document.getElementById("app-tagline"),
+    shareBtn: document.getElementById("share-btn"),
+    shareBtnText: document.getElementById("share-btn-text"),
     historyToggle: document.getElementById("history-toggle"),
     historyBtnText: document.getElementById("history-btn-text"),
     historyCount: document.getElementById("history-count"),
@@ -74,6 +80,8 @@
     footerNote: document.getElementById("footer-note"),
 
     vibeText: document.getElementById("vibe-text"),
+    motionLabel: document.getElementById("motion-label"),
+    motionSpeeds: document.getElementById("motion-speeds"),
     accentLabel: document.getElementById("accent-label"),
     accentSwatches: document.getElementById("accent-swatches"),
 
@@ -96,6 +104,11 @@
     detectedLabel: document.getElementById("detected-label"),
     detectedPill: document.getElementById("detected-pill"),
     ideaWarnings: document.getElementById("idea-warnings"),
+    splitPanel: document.getElementById("split-panel"),
+    splitPanelTitle: document.getElementById("split-panel-title"),
+    splitPanelHint: document.getElementById("split-panel-hint"),
+    splitCloseBtn: document.getElementById("split-close-btn"),
+    splitCards: document.getElementById("split-cards"),
     tryExampleLabel: document.getElementById("try-example-label"),
     examplesList: document.getElementById("examples-list"),
     presetLabel: document.getElementById("preset-label"),
@@ -154,6 +167,8 @@
     editAnswersText: document.getElementById("edit-answers-text"),
     startOverBtn: document.getElementById("start-over-btn"),
     startOverText: document.getElementById("start-over-text"),
+    downloadBtn: document.getElementById("download-btn"),
+    downloadBtnText: document.getElementById("download-btn-text"),
     copyBtn: document.getElementById("copy-btn"),
     copyBtnText: document.getElementById("copy-btn-text"),
 
@@ -602,15 +617,138 @@
   /**
    * Renders warning boxes into a target container element.
    */
-  function renderWarnings(container, analysis) {
+  function renderWarnings(container, analysis, options) {
+    const opts = options || {};
     container.innerHTML = "";
     const t = DATA.ui[state.lang];
 
     if (analysis.scopeReasonKey) {
       const reasonText = t.scopeReasons[analysis.scopeReasonKey] || "";
       const bodyHtml = escapeHtml(t.scopeBody.replace("{reason}", reasonText));
-      container.appendChild(createWarningBox(t.scopeTitle, bodyHtml));
+      const box = createWarningBox(t.scopeTitle, bodyHtml);
+
+      if (opts.allowSplit) {
+        const splitBtn = document.createElement("button");
+        splitBtn.type = "button";
+        splitBtn.className = "warning-action-btn";
+        splitBtn.textContent = t.splitBtn;
+        splitBtn.addEventListener("click", function () {
+          playSound("tap");
+          renderSplitPanel();
+        });
+        box.querySelector("div").appendChild(splitBtn);
+      }
+
+      container.appendChild(box);
+    } else if (opts.allowSplit && el.splitPanel) {
+      el.splitPanel.hidden = true;
     }
+  }
+
+  /**
+   * Splits a multi-task rough idea into separate focused subtasks (v1.1).
+   */
+  function splitIntoSubtasks(rawText) {
+    const text = (rawText || "").trim();
+    if (!text) return [];
+
+    // Normalize list markers, commas, & multi-task connectors into a single delimiter
+    const normalized = text
+      .replace(/\r\n/g, "\n")
+      .replace(/\n\s*(?:[-*•]|\d+[.)])\s+/g, " ||| ")
+      .replace(/^(?:[-*•]|\d+[.)])\s+/, "")
+      .replace(/\b(?:and\s+also|as\s+well\s+as|on\s+top\s+of\s+that|another\s+thing|while\s+you're\s+at\s+it|in\s+addition)\b/gi, " ||| ")
+      .replace(/(?:,\s*and\s+|\s+also\s+|\s+plus\s+|;\s*|\n+)/gi, " ||| ")
+      .replace(/(?:،\s*و|وكمان|وأيضاً|وأيضا|بالإضافة|بالاضافة|وبعدين|وغير\s+كذا|؛\s*)/g, " ||| ")
+      .replace(/[,،]+\s*/g, " ||| ");
+
+    const parts = normalized
+      .split("|||")
+      .map(function (s) {
+        return s.replace(/^(?:and|و)\s+/i, "").replace(/^[,،.\s]+|[,،.\s]+$/g, "").trim();
+      })
+      .filter(function (s) { return s.length >= 5; });
+
+    // Deduplicate & cap at 6 focused prompts
+    return Array.from(new Set(parts)).slice(0, 6);
+  }
+
+  /**
+   * Builds a standalone technical prompt for a single split subtask.
+   */
+  function buildStandalonePromptForTask(subtaskText) {
+    const prevIdea = state.idea;
+    const prevType = state.taskType;
+    const prevAnswers = state.answers;
+    const prevLoaded = state.loadedHistoryPrompt;
+
+    state.idea = subtaskText;
+    state.taskType = detectTaskType(subtaskText) || "feature";
+    state.answers = {};
+    state.loadedHistoryPrompt = null;
+    const generated = buildPrompt();
+
+    state.idea = prevIdea;
+    state.taskType = prevType;
+    state.answers = prevAnswers;
+    state.loadedHistoryPrompt = prevLoaded;
+    return generated;
+  }
+
+  function renderSplitPanel() {
+    const t = DATA.ui[state.lang];
+    const subtasks = splitIntoSubtasks(state.idea);
+    if (subtasks.length < 2) {
+      el.splitPanel.hidden = true;
+      return;
+    }
+
+    el.splitPanel.hidden = false;
+    el.splitPanelTitle.textContent = t.splitPanelTitle;
+    el.splitPanelHint.textContent = t.splitPanelHint;
+    el.splitCloseBtn.textContent = t.splitCloseBtn;
+    el.splitCards.innerHTML = "";
+
+    subtasks.forEach(function (subtask, idx) {
+      const detected = detectTaskType(subtask) || "feature";
+      const typeLabel = t.types[detected] ? t.types[detected].title : detected;
+
+      const card = document.createElement("div");
+      card.className = "split-card";
+      card.innerHTML =
+        '<div class="split-card-top">' +
+        '<span class="split-card-num">#' + (idx + 1) + "</span>" +
+        '<span class="detected-pill detected-pill--' + escapeHtml(detected) + '">' + escapeHtml(typeLabel) + "</span>" +
+        "</div>" +
+        '<p class="split-card-text">' + escapeHtml(subtask) + "</p>" +
+        '<div class="split-card-actions">' +
+        '<button type="button" class="history-action-btn" data-split-action="copy">' + escapeHtml(t.historyCopyBtn) + "</button>" +
+        '<button type="button" class="history-action-btn" data-split-action="use">' + escapeHtml(t.splitUseBtn) + "</button>" +
+        "</div>";
+
+      const copyBtn = card.querySelector('[data-split-action="copy"]');
+      copyBtn.addEventListener("click", function () {
+        const promptText = buildStandalonePromptForTask(subtask);
+        copyToClipboard(promptText).then(function () {
+          copyBtn.textContent = t.historyCopiedBtn;
+          playSound("copy");
+          setTimeout(function () {
+            copyBtn.textContent = DATA.ui[state.lang].historyCopyBtn;
+          }, 1500);
+        });
+      });
+
+      card.querySelector('[data-split-action="use"]').addEventListener("click", function () {
+        state.idea = subtask;
+        state.taskType = detected;
+        el.ideaInput.value = subtask;
+        el.splitPanel.hidden = true;
+        playSound("step");
+        render();
+      });
+
+      el.splitCards.appendChild(card);
+    });
   }
 
   function createWarningBox(title, bodyHtml) {
@@ -770,16 +908,18 @@
   function render() {
     const t = DATA.ui[state.lang];
 
-    // Update page language, direction (LTR/RTL), theme (light/dark), and accent palette
+    // Update page language, direction (LTR/RTL), theme (light/dark), accent, and glow motion speed
     el.html.lang = state.lang;
     el.html.dir = state.lang === "ar" ? "rtl" : "ltr";
     el.html.setAttribute("data-theme", state.theme);
     el.html.setAttribute("data-accent", state.accent);
+    el.html.setAttribute("data-motion", state.motion);
     document.title = t.appName + " — " + (state.lang === "ar" ? "أوامر واضحة للبرمجة" : "Clear Prompts for Vibecoders");
 
     // Top bar & footer
     el.appTitle.textContent = t.appName;
     el.appTagline.textContent = t.tagline;
+    el.shareBtnText.textContent = t.shareBtn;
     el.historyBtnText.textContent = t.historyBtn;
     updateHistoryCountBadge();
 
@@ -790,7 +930,8 @@
     el.soundIconOn.style.display = state.soundOn ? "block" : "none";
     el.soundIconOff.style.display = state.soundOn ? "none" : "block";
 
-    // Studio Vibe Bar (Accent swatches + witty micro-copy)
+    // Studio Vibe Bar (Glow motion speed + Accent swatches + witty micro-copy)
+    renderMotionControls();
     renderAccentSwatches();
     updateVibeStatus();
 
@@ -937,9 +1078,9 @@
       el.examplesList.appendChild(chip);
     });
 
-    // Live scope warnings on rough idea
+    // Live scope warnings on rough idea (with one-click Split button)
     const analysis = analyzeText(state.idea, { isRoughIdea: true });
-    renderWarnings(el.ideaWarnings, analysis);
+    renderWarnings(el.ideaWarnings, analysis, { allowSplit: true });
   }
 
   function updateDetectedBadge() {
@@ -1059,6 +1200,7 @@
     el.promptLangLabel.textContent = t.promptLangLabel;
     el.editAnswersText.textContent = t.editAnswersBtn;
     el.startOverText.textContent = t.startOverBtn;
+    el.downloadBtnText.textContent = t.downloadBtn;
     el.copyBtnText.textContent = t.copyBtn;
     el.copyBtn.classList.remove("btn--copied");
 
@@ -1329,8 +1471,31 @@
   }
 
   // =========================================================================
-  // 5C. PERSONALITY LAYER — Accents, Stepper, Vibe Micro-Copy, Audio & Sparks
+  // 5C. PERSONALITY LAYER — Glow Speed, Accents, Stepper, Vibe, Audio & Sparks
   // =========================================================================
+  function renderMotionControls() {
+    const t = DATA.ui[state.lang];
+    el.motionLabel.textContent = t.motionLabel;
+    el.motionSpeeds.innerHTML = "";
+
+    ["off", "slow", "normal", "fast"].forEach(function (speedKey) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "motion-btn";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", state.motion === speedKey ? "true" : "false");
+      btn.textContent = t.motionSpeeds[speedKey];
+      btn.addEventListener("click", function () {
+        state.motion = speedKey;
+        safeSetStorage("promptBuilderMotion", speedKey);
+        el.html.setAttribute("data-motion", speedKey);
+        playSound("tap");
+        renderMotionControls();
+      });
+      el.motionSpeeds.appendChild(btn);
+    });
+  }
+
   function renderAccentSwatches() {
     const t = DATA.ui[state.lang];
     el.accentLabel.textContent = t.accentLabel;
@@ -1556,6 +1721,44 @@
   // 6. EVENT LISTENERS — Wire up buttons, typing, and keyboard shortcuts
   // =========================================================================
 
+  // Share Prompt Builder button (v1.1)
+  el.shareBtn.addEventListener("click", function () {
+    const t = DATA.ui[state.lang];
+    const shareUrl = window.location.protocol.startsWith("http") && window.location.hostname !== "localhost"
+      ? window.location.href
+      : "https://faisal-nusair.github.io/prompt-builder/";
+
+    function copyShareFallback() {
+      copyToClipboard(shareUrl).then(function () {
+        el.shareBtnText.textContent = t.shareCopied;
+        playSound("copy");
+        setTimeout(function () {
+          el.shareBtnText.textContent = DATA.ui[state.lang].shareBtn;
+        }, 2000);
+      });
+    }
+
+    if (navigator.share) {
+      navigator.share({
+        title: t.appName,
+        text: t.tagline,
+        url: shareUrl
+      }).catch(function (err) {
+        if (!err || err.name !== "AbortError") {
+          copyShareFallback();
+        }
+      });
+      return;
+    }
+
+    copyShareFallback();
+  });
+
+  // Hide Split Panel button
+  el.splitCloseBtn.addEventListener("click", function () {
+    el.splitPanel.hidden = true;
+  });
+
   // History drawer controls (#2)
   el.historyToggle.addEventListener("click", function () {
     el.historyOverlay.hidden = false;
@@ -1734,7 +1937,7 @@
     hideStartError();
     updateDetectedBadge();
     const analysis = analyzeText(state.idea, { isRoughIdea: true });
-    renderWarnings(el.ideaWarnings, analysis);
+    renderWarnings(el.ideaWarnings, analysis, { allowSplit: true });
     updateLivePreview();
     renderStepper();
     updateVibeStatus();
@@ -1832,6 +2035,24 @@
       state.promptLang = btn.getAttribute("data-prompt-lang");
       renderResultView();
     });
+  });
+
+  // Download .md button (v1.1)
+  el.downloadBtn.addEventListener("click", function () {
+    const text = buildPrompt();
+    const taskType = state.taskType || detectTaskType(state.idea) || "prompt";
+    const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "prompt-builder-" + taskType + ".md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+    playSound("copy");
   });
 
   // Copy Prompt button

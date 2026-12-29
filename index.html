@@ -39,6 +39,17 @@
       </div>
 
       <div class="topbar-controls">
+        <button id="share-btn" class="icon-btn" type="button" aria-label="Share Prompt Builder">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="share-btn-text">Share</span>
+        </button>
+
         <button id="history-toggle" class="icon-btn" type="button" aria-label="Open saved prompts history">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -96,9 +107,15 @@
         <span class="vibe-dot" aria-hidden="true"></span>
         <span id="vibe-text" class="vibe-text">Drop a rough idea — messy notes are welcome.</span>
       </div>
-      <div class="accent-picker">
-        <span id="accent-label" class="accent-label">Accent</span>
-        <div id="accent-swatches" class="accent-swatches" role="radiogroup" aria-labelledby="accent-label"></div>
+      <div class="studio-controls">
+        <div class="motion-picker">
+          <span id="motion-label" class="accent-label">Glow</span>
+          <div id="motion-speeds" class="motion-speeds" role="radiogroup" aria-labelledby="motion-label"></div>
+        </div>
+        <div class="accent-picker">
+          <span id="accent-label" class="accent-label">Accent</span>
+          <div id="accent-swatches" class="accent-swatches" role="radiogroup" aria-labelledby="accent-label"></div>
+        </div>
       </div>
     </div>
 
@@ -136,8 +153,20 @@
             <span id="detected-pill" class="detected-pill">New Feature</span>
           </div>
 
-          <!-- Live warnings (scope overload only) -->
+          <!-- Live warnings (scope overload + one-click split button) -->
           <div id="idea-warnings" class="warnings-stack" aria-live="polite"></div>
+
+          <!-- Split Prompts Panel (v1.1) -->
+          <div id="split-panel" class="split-panel" hidden>
+            <div class="split-panel-header">
+              <div>
+                <strong id="split-panel-title" class="split-panel-title">Split into focused prompts</strong>
+                <p id="split-panel-hint" class="split-panel-hint">Run these one at a time for cleaner, bug-free results.</p>
+              </div>
+              <button id="split-close-btn" class="mini-copy-btn" type="button">Hide</button>
+            </div>
+            <div id="split-cards" class="split-cards"></div>
+          </div>
 
           <!-- Quick examples to help beginners test the tool -->
           <div class="examples-bar">
@@ -310,13 +339,24 @@
             </button>
           </div>
 
-          <button id="copy-btn" class="btn btn--primary btn--copy" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span id="copy-btn-text">Copy Prompt</span>
-          </button>
+          <div class="actions-right">
+            <button id="download-btn" class="btn btn--secondary" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="download-btn-text">Download .md</span>
+            </button>
+
+            <button id="copy-btn" class="btn btn--primary btn--copy" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-btn-text">Copy Prompt</span>
+            </button>
+          </div>
         </div>
       </section>
       </main>

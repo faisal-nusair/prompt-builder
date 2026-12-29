@@ -28,6 +28,13 @@ window.PROMPT_BUILDER_DATA = {
         normal: "Normal",
         fast: "Fast"
       },
+      orbSizeLabel: "Orbs",
+      orbSizes: {
+        tiny: "Tiny",
+        small: "Small",
+        medium: "Medium",
+        large: "Large"
+      },
       shareBtn: "Share",
       shareCopied: "Link copied!",
       downloadBtn: "Download .md",
@@ -279,6 +286,13 @@ window.PROMPT_BUILDER_DATA = {
         slow: "بطيء",
         normal: "عادي",
         fast: "سريع"
+      },
+      orbSizeLabel: "الحجم",
+      orbSizes: {
+        tiny: "صغير جداً",
+        small: "صغير",
+        medium: "متوسط",
+        large: "كبير"
       },
       shareBtn: "مشاركة",
       shareCopied: "تم نسخ الرابط!",

@@ -197,99 +197,161 @@ body {
   overflow-x: hidden;
 }
 
-/* Animated Ambient Studio Glows (Warm Beige in Light Mode, Accent Glow in Dark Mode) */
+/* Full-Screen Animated Ambient Glows (Warm Beige in Light Mode, Accent Glow in Dark Mode) */
 :root {
-  --glow-duration: 11s;
-  --glow-light-a: rgba(226, 204, 170, 0.52);
-  --glow-light-b: rgba(240, 226, 202, 0.48);
+  --glow-duration: 8.5s;
+  --glow-light-1: rgba(218, 186, 138, 0.72);
+  --glow-light-2: rgba(235, 208, 166, 0.68);
+  --glow-light-3: rgba(206, 174, 128, 0.62);
+  --glow-light-4: rgba(242, 222, 188, 0.7);
+  --card-glass: rgba(255, 255, 255, 0.84);
+}
+
+html[data-theme="dark"] {
+  --card-glass: rgba(20, 20, 22, 0.82);
 }
 
 html[data-motion="slow"] {
-  --glow-duration: 22s;
+  --glow-duration: 18s;
 }
 
 html[data-motion="normal"] {
-  --glow-duration: 11s;
+  --glow-duration: 8.5s;
 }
 
 html[data-motion="fast"] {
-  --glow-duration: 4.2s;
+  --glow-duration: 3.2s;
 }
 
-body::before,
-body::after {
-  content: "";
+.ambient-bg {
   position: fixed;
-  border-radius: 50%;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
   will-change: transform;
-  transition: background 0.35s ease, opacity 0.35s ease;
+  transition: background 0.35s ease;
 }
 
-/* Primary floating orb (top-end) */
-body::before {
-  top: -150px;
-  inset-inline-end: -120px;
-  width: 540px;
-  height: 540px;
-  background: radial-gradient(circle, var(--glow-light-a) 0%, rgba(255, 255, 255, 0) 70%);
-  animation: glowDriftA var(--glow-duration) ease-in-out infinite alternate;
+/* 4 large orbs covering all corners and sweeping across the center */
+.ambient-orb--1 {
+  width: 52vw;
+  height: 52vw;
+  max-width: 620px;
+  max-height: 620px;
+  min-width: 280px;
+  min-height: 280px;
+  top: -12%;
+  inset-inline-start: -10%;
+  background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
+  animation: orbSweep1 var(--glow-duration) ease-in-out infinite alternate;
 }
 
-/* Secondary floating orb (bottom-start) */
-body::after {
-  bottom: -180px;
-  inset-inline-start: -140px;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, var(--glow-light-b) 0%, rgba(255, 255, 255, 0) 70%);
-  animation: glowDriftB calc(var(--glow-duration) * 1.25) ease-in-out infinite alternate;
+.ambient-orb--2 {
+  width: 50vw;
+  height: 50vw;
+  max-width: 600px;
+  max-height: 600px;
+  min-width: 280px;
+  min-height: 280px;
+  top: -10%;
+  inset-inline-end: -10%;
+  background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
+  animation: orbSweep2 calc(var(--glow-duration) * 1.12) ease-in-out infinite alternate;
 }
 
-/* Dark Mode uses the active Accent color for the moving glow */
-html[data-theme="dark"] body::before {
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+.ambient-orb--3 {
+  width: 54vw;
+  height: 54vw;
+  max-width: 640px;
+  max-height: 640px;
+  min-width: 300px;
+  min-height: 300px;
+  bottom: -14%;
+  inset-inline-start: -8%;
+  background: radial-gradient(circle, var(--glow-light-3) 0%, transparent 70%);
+  animation: orbSweep3 calc(var(--glow-duration) * 1.24) ease-in-out infinite alternate;
 }
 
-html[data-theme="dark"] body::after {
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 72%);
-  opacity: 0.7;
+.ambient-orb--4 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 580px;
+  max-height: 580px;
+  min-width: 260px;
+  min-height: 260px;
+  bottom: -12%;
+  inset-inline-end: -8%;
+  background: radial-gradient(circle, var(--glow-light-4) 0%, transparent 70%);
+  animation: orbSweep4 calc(var(--glow-duration) * 0.94) ease-in-out infinite alternate;
 }
 
-html[data-motion="off"] body::before,
-html[data-motion="off"] body::after {
-  animation: none;
+/* Dark Mode: vivid moving Accent color glow everywhere */
+html[data-theme="dark"] .ambient-orb {
+  filter: blur(84px);
+}
+
+html[data-theme="dark"] .ambient-orb--1,
+html[data-theme="dark"] .ambient-orb--2,
+html[data-theme="dark"] .ambient-orb--3,
+html[data-theme="dark"] .ambient-orb--4 {
+  background: radial-gradient(circle, var(--accent) 0%, transparent 68%);
+  opacity: 0.34;
+}
+
+html[data-theme="dark"] .ambient-orb--2,
+html[data-theme="dark"] .ambient-orb--4 {
+  opacity: 0.28;
+}
+
+html[data-theme="dark"][data-accent="mono"] .ambient-orb--1,
+html[data-theme="dark"][data-accent="mono"] .ambient-orb--2,
+html[data-theme="dark"][data-accent="mono"] .ambient-orb--3,
+html[data-theme="dark"][data-accent="mono"] .ambient-orb--4 {
+  opacity: 0.16;
+}
+
+html[data-motion="off"] .ambient-bg {
   opacity: 0;
 }
 
-@keyframes glowDriftA {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-110px, 75px, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-45px, 145px, 0) scale(0.95);
-  }
+html[data-motion="off"] .ambient-orb {
+  animation: none;
 }
 
-@keyframes glowDriftB {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(115px, -70px, 0) scale(1.14);
-  }
-  100% {
-    transform: translate3d(55px, -135px, 0) scale(0.96);
-  }
+@keyframes orbSweep1 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(32vw, 24vh, 0) scale(1.16); }
+  100% { transform: translate3d(18vw, 48vh, 0) scale(0.95); }
+}
+
+@keyframes orbSweep2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+  50%  { transform: translate3d(-34vw, 28vh, 0) scale(1.18); }
+  100% { transform: translate3d(-16vw, 52vh, 0) scale(0.94); }
+}
+
+@keyframes orbSweep3 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(30vw, -26vh, 0) scale(1.15); }
+  100% { transform: translate3d(46vw, -12vh, 0) scale(0.96); }
+}
+
+@keyframes orbSweep4 {
+  0%   { transform: translate3d(0, 0, 0) scale(1.05); }
+  50%  { transform: translate3d(-30vw, -30vh, 0) scale(1.16); }
+  100% { transform: translate3d(-44vw, -14vh, 0) scale(0.95); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  .ambient-orb {
     animation: none;
   }
 }
@@ -667,7 +729,9 @@ html[data-theme="dark"] .brand-mark {
    Main Card & Views
    ========================================================================== */
 .card {
-  background: var(--surface);
+  background: var(--card-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -1683,7 +1747,9 @@ textarea:focus-visible {
   margin-top: 10px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--card-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }

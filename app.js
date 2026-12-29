@@ -37,7 +37,8 @@
   const state = {
     lang: initialLang,        // UI language: "en" or "ar"
     promptLang: initialLang,  // Output prompt language: "en" or "ar"
-    theme: initialTheme,      // "light" (all white + animated beige orbs) | "dark"
+    promptLength: "short",    // "short" (default) | "detailed"
+    theme: initialTheme,      // "auto" | "light" | "dark"
     accent: initialAccent,    // "blue" | "emerald" | "violet" | "coral" | "mono"
     motion: initialMotion,    // "off" | "slow" | "normal" | "fast"
     orbSize: initialOrbSize,  // "tiny" | "small" | "medium" | "large"
@@ -162,6 +163,8 @@
     resultSubheading: document.getElementById("result-subheading"),
     promptLangLabel: document.getElementById("prompt-lang-label"),
     promptLangBtns: Array.from(document.querySelectorAll(".segmented-btn[data-prompt-lang]")),
+    promptLengthLabel: document.getElementById("prompt-length-label"),
+    promptLengthBtns: Array.from(document.querySelectorAll(".segmented-btn[data-prompt-length]")),
     scoreCard: document.getElementById("score-card"),
     scoreLabel: document.getElementById("score-label"),
     scoreTier: document.getElementById("score-tier"),
@@ -457,11 +460,59 @@
   }
 
   /**
-   * Returns the exact intent-matched question list for the user's idea.
+   * Checks whether a question was already answered in the user's rough idea or preset/file,
+   * so the wizard skips redundant questions automatically.
+   */
+  function isQuestionAlreadyAnswered(q) {
+    const idea = (state.idea || "").trim();
+    const lower = idea.toLowerCase();
+
+    if (q.id === "gameEngine") {
+      if (state.preset !== "auto") return true;
+      if (/\b(unity|godot|roblox|unreal|html5|canvas|phaser|gamemaker|pygame|love2d|c#|gdscript|lua|luau)\b/i.test(lower)) {
+        return true;
+      }
+      if (state.gameFile && /\.(cs|gd|tscn|lua|unity)$/i.test(state.gameFile.name)) {
+        return true;
+      }
+      return false;
+    }
+
+    if (q.id === "gameDimension") {
+      return /\b(2d|3d|2\.5d)\b/i.test(lower) || /(ثنائي|ثلاثي)\s*الأبعاد/.test(idea);
+    }
+
+    if (q.id === "gameButton") {
+      return /\b(spacebar|space\s*bar|space\s*key|press\s+\w+|hold\s+\w+|with\s+(?:shift|space|ctrl|alt|tab|e|f|q|r|w|a|s|d)|left\s*click|right\s*click|touch\s*button|joystick)\b/i.test(lower) ||
+        /(زر\s+(?:المسافة|shift|space|القفز)|عند\s+الضغط\s+على\s+\S+)/i.test(idea);
+    }
+
+    return false;
+  }
+
+  /**
+   * Returns the exact intent-matched question list for the user's idea,
+   * adding engine & 2D/3D questions for game tasks and skipping anything already answered.
    */
   function getActiveQuestions(taskTypeOverride) {
     const taskType = taskTypeOverride || state.taskType || detectTaskType(state.idea) || "feature";
-    return DATA.questions[taskType] || DATA.questions.feature;
+    let list = (DATA.questions[taskType] || DATA.questions.feature).slice();
+
+    // For non-gameMechanic game projects (e.g. building a game from scratch or fixing a game bug),
+    // also ask for engine and 2D/3D if not already answered.
+    if (taskType !== "gameMechanic" && isGameProject()) {
+      const gmQuestions = DATA.questions.gameMechanic || [];
+      const engineQ = gmQuestions.find(function (q) { return q.id === "gameEngine"; });
+      const dimQ = gmQuestions.find(function (q) { return q.id === "gameDimension"; });
+      const prefix = [];
+      if (engineQ) prefix.push(engineQ);
+      if (dimQ) prefix.push(dimQ);
+      list = prefix.concat(list);
+    }
+
+    return list.filter(function (q) {
+      return !isQuestionAlreadyAnswered(q);
+    });
   }
 
   /**
@@ -784,8 +835,62 @@
     return box;
   }
 
+  /**
+   * Removes duplicate or near-duplicate requirements so the same rule is never repeated.
+   */
+  function dedupeLines(lines, alreadySeen) {
+    const seen = alreadySeen || new Set();
+    const out = [];
+
+    function normalizeKey(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/\*\*[^*]+:\*\*\s*/g, "")
+        .replace(/[^a-z0-9\u0600-\u06FF\s]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    lines.forEach(function (line) {
+      const key = normalizeKey(line);
+      if (!key) return;
+      // Check exact duplicate or substantial substring overlap
+      let duplicate = false;
+      seen.forEach(function (existing) {
+        if (existing === key || (key.length > 18 && existing.indexOf(key) !== -1) || (existing.length > 18 && key.indexOf(existing) !== -1)) {
+          duplicate = true;
+        }
+      });
+      if (!duplicate) {
+        seen.add(key);
+        out.push(line);
+      }
+    });
+
+    return out;
+  }
+
+  /**
+   * Detects the effective engine preset (from Start preset OR wizard gameEngine choice OR idea text).
+   */
+  function getEffectivePresetId() {
+    if (state.preset && state.preset !== "auto") return state.preset;
+    const engRec = state.answers.gameEngine;
+    if (engRec && engRec.selected && engRec.selected.length > 0) {
+      const sel = engRec.selected[0];
+      if (["unity", "godot", "roblox", "html5", "web"].indexOf(sel) !== -1) return sel;
+    }
+    const lower = (state.idea || "").toLowerCase();
+    if (/\bunity\b|\bc#\b/.test(lower)) return "unity";
+    if (/\bgodot\b|\bgdscript\b/.test(lower)) return "godot";
+    if (/\broblox\b|\bluau?\b/.test(lower)) return "roblox";
+    if (/\bhtml5\b|\bcanvas\b/.test(lower)) return "html5";
+    return "auto";
+  }
+
   // =========================================================================
-  // 4. TECHNICAL PROMPT GENERATOR — Synthesizes engineering specs from notes
+  // 4. TECHNICAL PROMPT GENERATOR — Clean Short (default) & Detailed modes
+  //    Zero unrelated filler, zero duplicate requirements.
   // =========================================================================
   function buildPrompt() {
     if (state.loadedHistoryPrompt) {
@@ -796,52 +901,34 @@
     const p = DATA.ui[pLang].prompt;
     const taskType = state.taskType || detectTaskType(state.idea) || "feature";
     const questions = getActiveQuestions(taskType);
-    const taskTypeName = p.taskTypeLabels[taskType] || taskType;
-    const gameContext = isGameProject();
-    const presetObj = DATA.presets.find(function (pr) { return pr.id === state.preset; }) || DATA.presets[0];
+    const effectivePreset = getEffectivePresetId();
+    const presetObj = DATA.presets.find(function (pr) { return pr.id === effectivePreset; }) || DATA.presets[0];
     const presetInfo = presetObj[pLang] || presetObj.en;
+    const isDetailed = state.promptLength === "detailed";
+    const seen = new Set();
 
     const lines = [];
-    lines.push("# " + p.titles[taskType]);
-    lines.push("");
 
-    const roleTemplate = presetInfo.role || (gameContext ? p.roleGame : p.roleWeb);
-    lines.push(roleTemplate.replace("{taskType}", taskTypeName));
-    lines.push("");
-
-    // Technical Objective (rewritten with engineering terminology)
+    // 1. Goal
     const techIdea = technicalize(state.idea, pLang);
-    lines.push("## " + p.objective);
-    lines.push(p.objectiveLead[taskType].replace("{summary}", techIdea));
+    lines.push("## " + (isDetailed ? p.objective : (pLang === "ar" ? "الهدف" : "Goal")));
+    lines.push(techIdea);
     lines.push("");
 
-    // Target Engine / Platform Conventions (Feature #3)
-    if (presetInfo.conventions && presetInfo.conventions.length > 0) {
-      lines.push("## " + p.platformSection + " (" + presetInfo.label + ")");
-      presetInfo.conventions.forEach(function (conv) {
-        lines.push("- " + conv);
-      });
-      lines.push("");
-    }
+    // 2. Requirements — ONLY what the user asked for or answered (zero leftover filler!)
+    const reqItems = [];
+    const testItems = [];
+    const testQuestionIds = ["done", "mobile"];
 
-    // Attached game file (if uploaded)
-    if (state.gameFile) {
-      lines.push("## " + p.attachedFile);
-      lines.push("- **" + p.attachedFileName + ":** `" + state.gameFile.name + "`");
-      lines.push("- **" + p.attachedFileStack + ":** " + detectFileStack(state.gameFile.name));
-      lines.push("- **" + p.attachedFileSize + ":** " + formatBytes(state.gameFile.size));
-      if (state.gameFile.isText && state.includeFileCode && state.gameFile.textContent) {
-        lines.push("");
-        lines.push("### " + p.attachedFileContent);
-        lines.push("```");
-        lines.push(state.gameFile.textContent);
-        lines.push("```");
+    // Include engine platform convention ONLY when a specific engine was chosen or mentioned
+    if (effectivePreset !== "auto" && presetInfo.conventions && presetInfo.conventions.length > 0) {
+      reqItems.push(presetInfo.label + ": " + presetInfo.conventions[0]);
+      if (isDetailed && presetInfo.conventions[1]) {
+        reqItems.push(presetInfo.conventions[1]);
       }
-      lines.push("");
     }
 
-    // Technical Requirements synthesized from multiple-choice selections + custom answers
-    const detailLines = [];
+    // Collect answers from the wizard (routing test answers to How to Test, others to Requirements)
     questions.forEach(function (q) {
       const rec = state.answers[q.id];
       if (!rec) return;
@@ -849,77 +936,96 @@
       const choices = getChoicesForQuestion(q, pLang);
       const parts = [];
 
-      // Convert each selected multiple-choice option into its rich technical specification
       (rec.selected || []).forEach(function (choiceId) {
+        // Avoid repeating the engine name when its platform convention bullet is already included
+        if (q.id === "gameEngine" && choiceId === effectivePreset && effectivePreset !== "auto") {
+          return;
+        }
         const found = choices.find(function (c) { return c.id === choiceId; });
         if (found) {
           parts.push(found.tech);
         }
       });
 
-      // Add technicalized custom answer if the user typed one
       const customTrimmed = (rec.customText || "").trim();
       if (customTrimmed) {
         parts.push(technicalize(customTrimmed, pLang));
       }
 
       if (parts.length > 0) {
-        const joined = parts.join("; ").replace(/;\s*$/g, "");
-        const finalSentence = /[.!?؟]$/.test(joined) ? joined : joined + ".";
-        detailLines.push((detailLines.length + 1) + ". **" + q[pLang].promptLabel + ":** " + finalSentence);
+        const isTestQ = testQuestionIds.indexOf(q.id) !== -1;
+        parts.forEach(function (part) {
+          const clean = /[.!?؟]$/.test(part) ? part : part + ".";
+          if (isTestQ) {
+            testItems.push(clean);
+          } else {
+            reqItems.push("**" + q[pLang].promptLabel + ":** " + clean);
+          }
+        });
       }
     });
 
-    if (detailLines.length > 0) {
+    // Attached game / project file (only if user uploaded one)
+    if (state.gameFile) {
+      reqItems.push("**" + p.attachedFileName + ":** `" + state.gameFile.name + "` (" + detectFileStack(state.gameFile.name) + ", " + formatBytes(state.gameFile.size) + ")");
+    }
+
+    // Deduplicate all requirements so nothing is ever repeated
+    const uniqueReqs = dedupeLines(reqItems, seen);
+    if (uniqueReqs.length > 0) {
       lines.push("## " + p.details);
-      detailLines.forEach(function (line) {
-        lines.push(line);
+      uniqueReqs.forEach(function (item) {
+        lines.push("- " + item);
       });
       lines.push("");
     }
 
-    // Architecture & Edge Cases tailored to the exact intent (Scratch, Animation, Game Movement, Game, Bug, Design, Web)
-    let archKey = "webFeature";
-    if (taskType === "scratch") {
-      archKey = "scratch";
-    } else if (taskType === "animation") {
-      archKey = "animation";
-    } else if (taskType === "bug") {
-      archKey = "bug";
-    } else if (taskType === "design") {
-      archKey = "design";
-    } else if (taskType === "gameMechanic" || gameContext) {
-      archKey = isMovementMechanic() ? "gameMovement" : "gameGeneral";
+    // Inline code snippet if user attached a small text/code file and checked Include
+    if (state.gameFile && state.gameFile.isText && state.includeFileCode && state.gameFile.textContent) {
+      lines.push("### " + p.attachedFileContent);
+      lines.push("```");
+      lines.push(state.gameFile.textContent);
+      lines.push("```");
+      lines.push("");
     }
-    const archItems = p.architectureByContext[archKey] || p.architectureByContext.webFeature;
-    lines.push("## " + p.architectureSection);
-    archItems.forEach(function (item) {
-      lines.push("- " + item);
-    });
-    lines.push("");
 
-    // Step-by-step Execution Plan
-    lines.push("## " + p.executionSection);
-    p.executionSteps.forEach(function (step, idx) {
-      lines.push((idx + 1) + ". " + step);
-    });
-    lines.push("");
+    // 3. Do Not Change (concise, focused scope guard — never duplicates Requirements)
+    const doNotChangeLine = (p.defaultDoNotChange && p.defaultDoNotChange[taskType]) || p.defaultDoNotChange.feature;
+    const uniqueDoNotChange = dedupeLines([doNotChangeLine], seen);
+    if (uniqueDoNotChange.length > 0) {
+      lines.push("## " + p.doNotChange);
+      uniqueDoNotChange.forEach(function (item) {
+        lines.push("- " + item);
+      });
+      lines.push("");
+    }
 
-    // Engineering Standards tailored to the exact detected intent
-    lines.push("## " + p.constraints);
-    const rules = p.rulesByType[taskType] || p.rulesByType.feature;
-    rules.forEach(function (rule) {
-      lines.push("- " + rule);
-    });
-    lines.push("");
+    // 4. How to Test (user's test answers, or 1 clean task-matched default test if none selected)
+    const fallbackTest = (p.defaultTests && p.defaultTests[taskType]) || p.defaultTests.feature;
+    const rawTests = testItems.length > 0 ? testItems : [fallbackTest];
+    const uniqueTests = dedupeLines(rawTests, seen);
+    if (uniqueTests.length > 0) {
+      lines.push("## " + p.howToTest);
+      uniqueTests.forEach(function (item) {
+        lines.push("- " + item);
+      });
+    }
 
-    // Expected Deliverable Contract (prevents incomplete code / placeholders)
-    lines.push("## " + p.deliverableSection);
-    p.deliverableRules.forEach(function (rule) {
-      lines.push("- " + rule);
-    });
+    // Detailed mode only: add Execution Plan & Deliverable Contract (zero unrelated filler!)
+    if (isDetailed) {
+      lines.push("");
+      lines.push("## " + p.executionSection);
+      p.executionSteps.forEach(function (step, idx) {
+        lines.push((idx + 1) + ". " + step);
+      });
+      lines.push("");
+      lines.push("## " + p.deliverableSection);
+      dedupeLines(p.deliverableRules, seen).forEach(function (rule) {
+        lines.push("- " + rule);
+      });
+    }
 
-    return lines.join("\n");
+    return lines.join("\n").trim();
   }
 
   // =========================================================================
@@ -1237,12 +1343,21 @@
 
     el.resultHeading.textContent = t.resultHeading;
     el.resultSubheading.textContent = t.resultSubheading;
+    el.promptLengthLabel.textContent = t.promptLengthLabel;
     el.promptLangLabel.textContent = t.promptLangLabel;
     el.editAnswersText.textContent = t.editAnswersBtn;
     el.startOverText.textContent = t.startOverBtn;
     el.downloadBtnText.textContent = t.downloadBtn;
     el.copyBtnText.textContent = t.copyBtn;
     el.copyBtn.classList.remove("btn--copied");
+
+    // Highlight active Short / Detailed format button
+    el.promptLengthBtns.forEach(function (btn) {
+      const len = btn.getAttribute("data-prompt-length");
+      btn.textContent = len === "short" ? t.promptLengthShort : t.promptLengthDetailed;
+      btn.classList.toggle("is-active", len === state.promptLength);
+      btn.setAttribute("aria-pressed", len === state.promptLength ? "true" : "false");
+    });
 
     // Highlight active prompt output language button and update labels for current UI language
     el.promptLangBtns.forEach(function (btn) {
@@ -2125,6 +2240,16 @@
       launchConfetti(el.copyBtn);
     }
   }
+
+  // Prompt format toggle (Short default <-> Detailed)
+  el.promptLengthBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.loadedHistoryPrompt = null;
+      state.promptLength = btn.getAttribute("data-prompt-length");
+      playSound("tap");
+      renderResultView();
+    });
+  });
 
   // Prompt output language toggle on Result screen
   el.promptLangBtns.forEach(function (btn) {

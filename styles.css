@@ -505,11 +505,10 @@ html[data-theme="dark"] .brand-mark {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 13px;
+  padding: 4px 0;
   margin-bottom: 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  border: none;
+  background: transparent;
 }
 
 .vibe-status {
@@ -726,16 +725,13 @@ html[data-theme="dark"] .brand-mark {
 }
 
 /* ==========================================================================
-   Main Card & Views
+   Main Content & Views (Open canvas — lets the animated background shine!)
    ========================================================================== */
 .card {
-  background: var(--card-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  padding: 20px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 6px 0;
 }
 
 [hidden] {
@@ -803,7 +799,9 @@ html[data-theme="dark"] .brand-mark {
   padding: 14px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border-strong);
-  background: var(--surface-subtle);
+  background: var(--card-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text);
   font-family: inherit;
   font-size: 16px;
@@ -925,10 +923,12 @@ html[data-theme="dark"] .brand-mark {
   justify-content: center;
   text-align: center;
   gap: 6px;
-  padding: 20px 16px;
+  padding: 18px 16px;
   border-radius: var(--radius-md);
   border: 1.5px dashed var(--border-strong);
-  background: var(--surface-subtle);
+  background: var(--card-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text);
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -1574,10 +1574,9 @@ textarea:focus-visible {
    Prompt Strength Score (#5)
    ========================================================================== */
 .score-card {
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  padding: 4px 0 10px;
+  border: none;
+  background: transparent;
   margin-bottom: 14px;
 }
 
@@ -1745,13 +1744,10 @@ textarea:focus-visible {
 .preview-card {
   display: none;
   margin-top: 10px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--card-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .preview-panel.is-open .preview-card {
@@ -1763,9 +1759,9 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-subtle);
+  padding: 4px 0 10px;
+  border-bottom: none;
+  background: transparent;
 }
 
 .preview-title {
@@ -1802,6 +1798,8 @@ textarea:focus-visible {
   padding: 14px;
   max-height: 440px;
   overflow: auto;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
   background: var(--prompt-bg);
   color: var(--prompt-text);
   white-space: pre-wrap;
@@ -1982,7 +1980,7 @@ textarea:focus-visible {
   }
 
   .card {
-    padding: 28px;
+    padding: 8px 0;
   }
 
   .type-grid {

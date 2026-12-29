@@ -20,7 +20,8 @@
   const savedLang = safeGetStorage("promptBuilderLang");
   const initialLang = savedLang === "ar" ? "ar" : "en";
   const savedTheme = safeGetStorage("promptBuilderTheme");
-  const initialTheme = savedTheme === "dark" ? "dark" : "light";
+  const validThemes = ["auto", "light", "dark"];
+  const initialTheme = validThemes.indexOf(savedTheme) !== -1 ? savedTheme : "auto";
   const savedAccent = safeGetStorage("promptBuilderAccent");
   const validAccents = DATA.accents.map(function (a) { return a.id; });
   const initialAccent = validAccents.indexOf(savedAccent) !== -1 ? savedAccent : "blue";
@@ -77,6 +78,7 @@
     soundIconOff: document.getElementById("sound-icon-off"),
     themeToggle: document.getElementById("theme-toggle"),
     themeToggleText: document.getElementById("theme-toggle-text"),
+    themeIconAuto: document.getElementById("theme-icon-auto"),
     themeIconMoon: document.getElementById("theme-icon-moon"),
     themeIconSun: document.getElementById("theme-icon-sun"),
     langToggle: document.getElementById("lang-toggle"),
@@ -912,13 +914,26 @@
   // =========================================================================
   // 5. RENDERING — Updates the UI whenever state changes
   // =========================================================================
+  /**
+   * Resolves the active visual theme ("light" or "dark").
+   * In "auto" mode: 6:00 AM – 6:59 PM is Light, 7:00 PM – 5:59 AM is Dark.
+   */
+  function getEffectiveTheme() {
+    if (state.theme === "dark" || state.theme === "light") {
+      return state.theme;
+    }
+    const hour = new Date().getHours();
+    return (hour >= 19 || hour < 6) ? "dark" : "light";
+  }
+
   function render() {
     const t = DATA.ui[state.lang];
+    const effectiveTheme = getEffectiveTheme();
 
     // Update page language, direction (LTR/RTL), theme (light/dark), accent, motion speed, and orb size
     el.html.lang = state.lang;
     el.html.dir = state.lang === "ar" ? "rtl" : "ltr";
-    el.html.setAttribute("data-theme", state.theme);
+    el.html.setAttribute("data-theme", effectiveTheme);
     el.html.setAttribute("data-accent", state.accent);
     el.html.setAttribute("data-motion", state.motion);
     el.html.setAttribute("data-orb-size", state.orbSize);
@@ -944,11 +959,16 @@
     renderAccentSwatches();
     updateVibeStatus();
 
+    // Theme button: Auto (6 AM–7 PM Light, 7 PM–6 AM Dark) -> Dark -> Light -> Auto
+    const isAuto = state.theme === "auto";
     const isDark = state.theme === "dark";
-    el.themeToggleText.textContent = isDark ? t.themeLight : t.themeDark;
-    el.themeToggle.setAttribute("aria-label", isDark ? t.themeToggleToLightAria : t.themeToggleToDarkAria);
-    el.themeIconMoon.style.display = isDark ? "none" : "block";
-    el.themeIconSun.style.display = isDark ? "block" : "none";
+    el.themeToggleText.textContent = isAuto ? t.themeAuto : isDark ? t.themeDark : t.themeLight;
+    const themeAria = isAuto ? t.themeToggleAutoAria : isDark ? t.themeToggleToLightAria : t.themeToggleToDarkAria;
+    el.themeToggle.setAttribute("aria-label", themeAria);
+    el.themeToggle.title = themeAria;
+    el.themeIconAuto.style.display = isAuto ? "block" : "none";
+    el.themeIconMoon.style.display = isDark ? "block" : "none";
+    el.themeIconSun.style.display = (!isAuto && !isDark) ? "block" : "none";
     el.langToggleText.textContent = t.langToggle;
     el.langToggle.setAttribute("aria-label", t.langToggleAria);
     el.footerNote.textContent = t.footerNote;
@@ -1564,7 +1584,7 @@
       btn.setAttribute("aria-label", acc[state.lang]);
       btn.title = acc[state.lang];
       // Show a crisp white dot in dark mode for the Monochrome swatch so it stays visible
-      btn.style.backgroundColor = acc.id === "mono" && state.theme === "dark" ? "#f4f4f5" : acc.swatch;
+      btn.style.backgroundColor = acc.id === "mono" && getEffectiveTheme() === "dark" ? "#f4f4f5" : acc.swatch;
       btn.addEventListener("click", function () {
         state.accent = acc.id;
         safeSetStorage("promptBuilderAccent", acc.id);
@@ -1875,13 +1895,26 @@
     render();
   });
 
-  // Theme toggle (All-white Light <-> Dark Mode)
+  // Theme toggle: cycles Auto (6 AM–7 PM Light / 7 PM–6 AM Dark) -> Dark -> Light -> Auto
   el.themeToggle.addEventListener("click", function () {
-    state.theme = state.theme === "dark" ? "light" : "dark";
+    const order = ["auto", "dark", "light"];
+    const nextIdx = (order.indexOf(state.theme) + 1) % order.length;
+    state.theme = order[nextIdx];
     safeSetStorage("promptBuilderTheme", state.theme);
     playSound("tap");
     render();
   });
+
+  // Live clock check every minute so Auto mode switches right at 6 AM and 7 PM
+  setInterval(function () {
+    if (state.theme === "auto") {
+      const currentAttr = el.html.getAttribute("data-theme");
+      const targetTheme = getEffectiveTheme();
+      if (currentAttr !== targetTheme) {
+        render();
+      }
+    }
+  }, 60000);
 
   // Game file uploader (click, keyboard, and drag & drop)
   el.uploadDropzone.addEventListener("click", function () {

@@ -314,8 +314,14 @@
             <p id="result-subheading" class="field-hint">Copy this and paste it into your coding assistant.</p>
           </div>
 
-          <!-- Output language toggle: lets Arabic users output English prompts or vice versa -->
+          <!-- Format (Short / Detailed) + Output language toggles -->
           <div class="prompt-lang-switch">
+            <span id="prompt-length-label" class="prompt-lang-label">Format:</span>
+            <div class="segmented" role="group" aria-labelledby="prompt-length-label">
+              <button type="button" class="segmented-btn is-active" data-prompt-length="short">Short</button>
+              <button type="button" class="segmented-btn" data-prompt-length="detailed">Detailed</button>
+            </div>
+
             <span id="prompt-lang-label" class="prompt-lang-label">Prompt language:</span>
             <div class="segmented" role="group" aria-labelledby="prompt-lang-label">
               <button type="button" class="segmented-btn" data-prompt-lang="en">EN</button>

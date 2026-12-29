@@ -1926,7 +1926,7 @@
     const t = DATA.ui[state.lang];
     const shareUrl = window.location.protocol.startsWith("http") && window.location.hostname !== "localhost"
       ? window.location.href
-      : "https://faisal-nusair.github.io/prompt-builder/";
+      : "https://prompt-builder-vibe.web.app";
 
     function copyShareFallback() {
       copyToClipboard(shareUrl).then(function () {

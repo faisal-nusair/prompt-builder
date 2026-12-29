@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Builder — Clear Prompts for Vibecoders</title>
+  <meta name="description" content="Turn a rough idea into a clear, engineering-grade prompt for vibecoding games and websites. No AI, no API. Supports English and Arabic." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Prompt Builder — Clear Prompts for Vibecoders" />
+  <meta property="og:description" content="Turn rough ideas into structured technical prompts for web apps and games (Unity, Godot, Roblox, HTML5). 100% local, no AI, no API. English & Arabic." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Prompt Builder — Clear Prompts for Vibecoders" />
+  <meta name="twitter:description" content="Turn rough ideas into structured technical prompts for web apps and games. 100% local, no AI, no API." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='10' fill='%23ffffff' stroke='%23d1d5db' stroke-width='1.5'/%3E%3Cpath d='M9.5 14C9.5 11.5 11.5 9.5 14 9.5H26C28.5 9.5 30.5 11.5 30.5 14V21.5C30.5 24 28.5 26 26 26H17.2L11.5 30.2V26H14C11.5 26 9.5 24 9.5 21.5V14Z' fill='%23ffffff' stroke='%23111827' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M16.2 15.4L13.7 17.8L16.2 20.2M23.8 15.4L26.3 17.8L23.8 20.2M21 14.4L19 21.2' stroke='%23111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Optional Google Fonts with clean system fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar: App identity + EN/AR language switch -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-logo" width="42" height="42" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect class="logo-bg" x="1" y="1" width="38" height="38" rx="10" stroke-width="1.5" />
+            <path class="logo-bubble" d="M9.5 14C9.5 11.5 11.5 9.5 14 9.5H26C28.5 9.5 30.5 11.5 30.5 14V21.5C30.5 24 28.5 26 26 26H17.2L11.5 30.2V26H14C11.5 26 9.5 24 9.5 21.5V14Z" stroke-width="2.1" stroke-linejoin="round" />
+            <path class="logo-code" d="M16.2 15.4L13.7 17.8L16.2 20.2M23.8 15.4L26.3 17.8L23.8 20.2M21 14.4L19 21.2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="app-title" class="brand-title">Prompt Builder</h1>
+          <p id="app-tagline" class="brand-tagline">Turn a rough idea into a clear prompt for vibecoding — no AI, no API.</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="history-toggle" class="icon-btn" type="button" aria-label="Open saved prompts history">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="history-btn-text">History</span>
+          <span id="history-count" class="count-badge" hidden>0</span>
+        </button>
+
+        <button id="sound-toggle" class="icon-btn icon-btn--compact" type="button" aria-label="Sound on" aria-pressed="true" title="Toggle sound effects">
+          <svg id="sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-text">Dark</span>
+        </button>
+
+        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language to Arabic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-toggle-text">Arabic</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Vibe Bar: Witty companion line + Accent color swatches -->
+    <div class="studio-bar">
+      <div class="vibe-status" aria-live="polite">
+        <span class="vibe-dot" aria-hidden="true"></span>
+        <span id="vibe-text" class="vibe-text">Drop a rough idea — messy notes are welcome.</span>
+      </div>
+      <div class="accent-picker">
+        <span id="accent-label" class="accent-label">Accent</span>
+        <div id="accent-swatches" class="accent-swatches" role="radiogroup" aria-labelledby="accent-label"></div>
+      </div>
+    </div>
+
+    <!-- Progress Header + Interactive Studio Stepper -->
+    <section class="progress-wrap" aria-label="Progress">
+      <div class="progress-meta">
+        <span id="step-label" class="step-label">Step 1: Rough Idea</span>
+        <span id="step-percent" class="step-percent mono-num">0%</span>
+      </div>
+      <div id="stepper-bar" class="stepper-bar" aria-label="Steps"></div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Builder Card + Live Prompt Preview (split-screen on desktop) -->
+    <div id="workspace-grid" class="workspace-grid">
+      <!-- Main Card Container -->
+      <main class="card" id="main-card">
+      <!-- ==================== VIEW 1: START SCREEN ==================== -->
+      <section id="view-start" class="view">
+        <div class="field-group">
+          <label for="idea-input" id="idea-label" class="field-label">1. Describe what you want to do</label>
+          <p id="idea-hint" class="field-hint">Write in your own words — casual words like 'good', 'better', or 'nice' are totally fine. We'll auto-detect the task type and turn it into a technical prompt.</p>
+          <textarea
+            id="idea-input"
+            class="textarea"
+            rows="4"
+            placeholder="Example: Make the player jump feel better and fix the score not updating when collecting coins..."
+          ></textarea>
+
+          <!-- Auto-detected task type pill (no manual selection needed) -->
+          <div id="detected-type-bar" class="detected-bar" hidden aria-live="polite">
+            <span id="detected-label" class="detected-label">Auto-detected:</span>
+            <span id="detected-pill" class="detected-pill">New Feature</span>
+          </div>
+
+          <!-- Live warnings (scope overload only) -->
+          <div id="idea-warnings" class="warnings-stack" aria-live="polite"></div>
+
+          <!-- Quick examples to help beginners test the tool -->
+          <div class="examples-bar">
+            <span id="try-example-label" class="examples-label">Try an example:</span>
+            <div id="examples-list" class="examples-list"></div>
+          </div>
+        </div>
+
+        <!-- Target Tool / Game Engine Presets (#3) -->
+        <div class="field-group">
+          <span id="preset-label" class="field-label">2. Target tool / game engine</span>
+          <p id="preset-hint" class="field-hint">Pick your engine or platform so the prompt uses its exact technical terms.</p>
+          <div id="preset-list" class="preset-list" role="radiogroup" aria-labelledby="preset-label"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="game-file-input" id="upload-label" class="field-label">3. Upload a game file (optional)</label>
+          <p id="upload-hint" class="field-hint">Attach a script, scene, config, or asset from your game. It stays 100% on your device.</p>
+
+          <div id="upload-dropzone" class="upload-dropzone" role="button" tabindex="0" aria-labelledby="upload-label upload-drop-text">
+            <input id="game-file-input" class="sr-only" type="file" />
+            <div class="upload-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <span id="upload-drop-text" class="upload-drop-text">Click to choose a file or drag and drop it here</span>
+            <span id="upload-subtext" class="upload-subtext">Supports code (.js, .cs, .gd, .py, .lua, .html, .json) or any game file</span>
+          </div>
+
+          <div id="uploaded-file-card" class="uploaded-file-card" hidden>
+            <div class="uploaded-file-row">
+              <div class="uploaded-file-info">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <div class="uploaded-file-meta">
+                  <span id="uploaded-file-name" class="uploaded-file-name"></span>
+                  <span id="uploaded-file-size" class="uploaded-file-size"></span>
+                </div>
+              </div>
+              <button id="remove-file-btn" class="btn-link-danger" type="button">Remove</button>
+            </div>
+
+            <label id="include-code-wrap" class="checkbox-row" hidden>
+              <input id="include-code-checkbox" type="checkbox" checked />
+              <span id="include-code-label">Include file code inside the prompt</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="start-error" class="form-error" role="alert" hidden></p>
+
+        <div class="actions actions--end">
+          <button id="start-btn" class="btn btn--primary" type="button">
+            <span id="start-btn-text">Start Questions</span>
+            <svg class="icon-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: QUESTION WIZARD ==================== -->
+      <section id="view-question" class="view" hidden>
+        <div class="question-header">
+          <span id="question-badge" class="badge" hidden>Optional</span>
+          <h2 id="question-title" class="question-title">Question text</h2>
+          <p id="question-hint" class="field-hint">Helpful hint</p>
+        </div>
+
+        <!-- Multiple-choice options + Custom choice button -->
+        <div id="choices-grid" class="choices-grid" role="group" aria-labelledby="question-title"></div>
+
+        <!-- Custom typing box (shown when user picks Custom) -->
+        <div id="custom-answer-wrap" class="field-group custom-answer-wrap" hidden>
+          <label for="answer-input" id="custom-input-label" class="custom-input-label">Your custom answer</label>
+          <textarea
+            id="answer-input"
+            class="textarea"
+            rows="3"
+            aria-labelledby="question-title"
+          ></textarea>
+          <p id="keyboard-hint" class="keyboard-hint">Tip: Press Ctrl/⌘ + Enter to continue</p>
+
+          <!-- Live scope warnings for custom answer -->
+          <div id="answer-warnings" class="warnings-stack" aria-live="polite"></div>
+        </div>
+
+        <div class="actions actions--between">
+          <button id="back-btn" class="btn btn--ghost" type="button">
+            <svg class="icon-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span id="back-btn-text">Back</span>
+          </button>
+
+          <div class="actions-right">
+            <button id="skip-btn" class="btn btn--secondary" type="button" hidden>
+              <span id="skip-btn-text">Skip</span>
+            </button>
+            <button id="next-btn" class="btn btn--primary" type="button">
+              <span id="next-btn-text">Next</span>
+              <svg class="icon-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: FINAL PROMPT RESULT ==================== -->
+      <section id="view-result" class="view" hidden>
+        <div class="result-top">
+          <div>
+            <h2 id="result-heading" class="result-heading">Ready-to-paste prompt</h2>
+            <p id="result-subheading" class="field-hint">Copy this and paste it into your coding assistant.</p>
+          </div>
+
+          <!-- Output language toggle: lets Arabic users output English prompts or vice versa -->
+          <div class="prompt-lang-switch">
+            <span id="prompt-lang-label" class="prompt-lang-label">Prompt language:</span>
+            <div class="segmented" role="group" aria-labelledby="prompt-lang-label">
+              <button type="button" class="segmented-btn" data-prompt-lang="en">EN</button>
+              <button type="button" class="segmented-btn" data-prompt-lang="ar">AR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Strength Score Card (#5) -->
+        <div id="score-card" class="score-card" aria-live="polite">
+          <div class="score-header">
+            <div class="score-title-group">
+              <span id="score-label" class="score-label">Prompt Strength</span>
+              <span id="score-tier" class="score-tier">Strong Spec</span>
+            </div>
+            <span id="score-value" class="score-value">85 / 100</span>
+          </div>
+          <div class="score-track">
+            <div id="score-fill" class="score-fill"></div>
+          </div>
+          <div id="score-breakdown" class="score-breakdown"></div>
+          <ul id="score-tips" class="score-tips"></ul>
+        </div>
+
+        <!-- Quality Check Banner -->
+        <div id="quality-banner" class="quality-banner" aria-live="polite"></div>
+
+        <!-- Remaining Warnings (if any) -->
+        <div id="result-warnings" class="warnings-stack"></div>
+
+        <!-- Generated Prompt Preview Box -->
+        <div class="prompt-box">
+          <pre id="prompt-output" class="prompt-output"></pre>
+        </div>
+
+        <div class="actions actions--between result-actions">
+          <div class="actions-left">
+            <button id="edit-answers-btn" class="btn btn--secondary" type="button">
+              <span id="edit-answers-text">Edit Answers</span>
+            </button>
+            <button id="start-over-btn" class="btn btn--ghost" type="button">
+              <span id="start-over-text">Start Over</span>
+            </button>
+          </div>
+
+          <button id="copy-btn" class="btn btn--primary btn--copy" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-btn-text">Copy Prompt</span>
+          </button>
+        </div>
+      </section>
+      </main>
+
+      <!-- Live Prompt Preview Panel (#1) — Sticky on desktop, collapsible on mobile -->
+      <aside id="live-preview-panel" class="preview-panel">
+        <button id="preview-mobile-toggle" class="preview-mobile-toggle" type="button" aria-expanded="false">
+          <span class="preview-toggle-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span id="preview-mobile-toggle-text">Show Live Preview</span>
+          </span>
+          <span id="preview-mobile-score" class="score-pill">0/100</span>
+        </button>
+
+        <div id="preview-panel-body" class="preview-card">
+          <div class="preview-header">
+            <span id="live-preview-title" class="preview-title">Live Prompt Preview</span>
+            <div class="preview-header-right">
+              <span id="preview-score-pill" class="score-pill">0/100</span>
+              <button id="preview-copy-btn" class="mini-copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <pre id="live-preview-output" class="preview-output"></pre>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p id="footer-note">100% local in your browser · Zero AI · Zero API</p>
+    </footer>
+  </div>
+
+  <!-- Prompt History & Favorites Drawer (#2) -->
+  <div id="history-overlay" class="drawer-overlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="history-title">
+      <div class="drawer-header">
+        <h2 id="history-title" class="drawer-title">Saved Prompts</h2>
+        <button id="history-close-btn" class="icon-close-btn" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-tabs">
+        <div class="segmented" role="tablist">
+          <button id="history-tab-all" class="segmented-btn is-active" type="button" role="tab" aria-selected="true">All</button>
+          <button id="history-tab-fav" class="segmented-btn" type="button" role="tab" aria-selected="false">Favorites</button>
+        </div>
+        <button id="history-clear-btn" class="btn-link-danger" type="button">Clear All</button>
+      </div>
+
+      <div id="history-list" class="history-list"></div>
+    </aside>
+  </div>
+
+  <!-- Load data first, then app logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

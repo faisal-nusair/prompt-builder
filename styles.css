@@ -197,13 +197,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Full-Screen Animated Ambient Glows (Warm Beige in Light Mode, Accent Glow in Dark Mode) */
+/* Full-Screen Animated Ambient Orbs (10 smaller orbs + scroll parallax + size/speed controls) */
 :root {
   --glow-duration: 8.5s;
-  --glow-light-1: rgba(218, 186, 138, 0.72);
-  --glow-light-2: rgba(235, 208, 166, 0.68);
-  --glow-light-3: rgba(206, 174, 128, 0.62);
-  --glow-light-4: rgba(242, 222, 188, 0.7);
+  --orb-scale: 1;
+  --orb-blur: 36px;
+  --glow-light-1: rgba(214, 178, 126, 0.78);
+  --glow-light-2: rgba(232, 200, 152, 0.74);
+  --glow-light-3: rgba(202, 166, 116, 0.7);
+  --glow-light-4: rgba(238, 214, 176, 0.76);
   --card-glass: rgba(255, 255, 255, 0.84);
 }
 
@@ -223,6 +225,26 @@ html[data-motion="fast"] {
   --glow-duration: 3.2s;
 }
 
+html[data-orb-size="tiny"] {
+  --orb-scale: 0.45;
+  --orb-blur: 20px;
+}
+
+html[data-orb-size="small"] {
+  --orb-scale: 0.72;
+  --orb-blur: 28px;
+}
+
+html[data-orb-size="medium"] {
+  --orb-scale: 1;
+  --orb-blur: 36px;
+}
+
+html[data-orb-size="large"] {
+  --orb-scale: 1.42;
+  --orb-blur: 50px;
+}
+
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -232,90 +254,128 @@ html[data-motion="fast"] {
   transition: opacity 0.35s ease;
 }
 
+/* Wrapper driven by scroll parallax in app.js */
+.orb-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transition: transform 0.14s ease-out;
+}
+
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(72px);
+  filter: blur(var(--orb-blur));
   will-change: transform;
-  transition: background 0.35s ease;
+  transition: background 0.35s ease, width 0.25s ease, height 0.25s ease, filter 0.25s ease;
 }
 
-/* 4 large orbs covering all corners and sweeping across the center */
+/* 10 smaller, lively orbs distributed across the whole viewport */
 .ambient-orb--1 {
-  width: 52vw;
-  height: 52vw;
-  max-width: 620px;
-  max-height: 620px;
-  min-width: 280px;
-  min-height: 280px;
-  top: -12%;
-  inset-inline-start: -10%;
+  width: calc(210px * var(--orb-scale));
+  height: calc(210px * var(--orb-scale));
+  top: 4%;
+  inset-inline-start: 4%;
   background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
   animation: orbSweep1 var(--glow-duration) ease-in-out infinite alternate;
 }
 
 .ambient-orb--2 {
-  width: 50vw;
-  height: 50vw;
-  max-width: 600px;
-  max-height: 600px;
-  min-width: 280px;
-  min-height: 280px;
-  top: -10%;
-  inset-inline-end: -10%;
+  width: calc(185px * var(--orb-scale));
+  height: calc(185px * var(--orb-scale));
+  top: 6%;
+  inset-inline-end: 6%;
   background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
   animation: orbSweep2 calc(var(--glow-duration) * 1.12) ease-in-out infinite alternate;
 }
 
 .ambient-orb--3 {
-  width: 54vw;
-  height: 54vw;
-  max-width: 640px;
-  max-height: 640px;
-  min-width: 300px;
-  min-height: 300px;
-  bottom: -14%;
-  inset-inline-start: -8%;
+  width: calc(160px * var(--orb-scale));
+  height: calc(160px * var(--orb-scale));
+  top: 28%;
+  inset-inline-start: 22%;
   background: radial-gradient(circle, var(--glow-light-3) 0%, transparent 70%);
-  animation: orbSweep3 calc(var(--glow-duration) * 1.24) ease-in-out infinite alternate;
+  animation: orbSweep3 calc(var(--glow-duration) * 0.92) ease-in-out infinite alternate;
 }
 
 .ambient-orb--4 {
-  width: 48vw;
-  height: 48vw;
-  max-width: 580px;
-  max-height: 580px;
-  min-width: 260px;
-  min-height: 260px;
-  bottom: -12%;
-  inset-inline-end: -8%;
+  width: calc(195px * var(--orb-scale));
+  height: calc(195px * var(--orb-scale));
+  top: 32%;
+  inset-inline-end: 18%;
   background: radial-gradient(circle, var(--glow-light-4) 0%, transparent 70%);
-  animation: orbSweep4 calc(var(--glow-duration) * 0.94) ease-in-out infinite alternate;
+  animation: orbSweep4 calc(var(--glow-duration) * 1.18) ease-in-out infinite alternate;
 }
 
-/* Dark Mode: vivid moving Accent color glow everywhere */
+.ambient-orb--5 {
+  width: calc(150px * var(--orb-scale));
+  height: calc(150px * var(--orb-scale));
+  top: 52%;
+  inset-inline-start: 6%;
+  background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
+  animation: orbSweep2 calc(var(--glow-duration) * 1.05) ease-in-out infinite alternate-reverse;
+}
+
+.ambient-orb--6 {
+  width: calc(175px * var(--orb-scale));
+  height: calc(175px * var(--orb-scale));
+  top: 56%;
+  inset-inline-end: 8%;
+  background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
+  animation: orbSweep1 calc(var(--glow-duration) * 1.26) ease-in-out infinite alternate-reverse;
+}
+
+.ambient-orb--7 {
+  width: calc(140px * var(--orb-scale));
+  height: calc(140px * var(--orb-scale));
+  top: 44%;
+  inset-inline-start: 46%;
+  background: radial-gradient(circle, var(--glow-light-3) 0%, transparent 70%);
+  animation: orbSweep4 calc(var(--glow-duration) * 0.88) ease-in-out infinite alternate;
+}
+
+.ambient-orb--8 {
+  width: calc(200px * var(--orb-scale));
+  height: calc(200px * var(--orb-scale));
+  bottom: 8%;
+  inset-inline-start: 14%;
+  background: radial-gradient(circle, var(--glow-light-4) 0%, transparent 70%);
+  animation: orbSweep3 calc(var(--glow-duration) * 1.15) ease-in-out infinite alternate-reverse;
+}
+
+.ambient-orb--9 {
+  width: calc(165px * var(--orb-scale));
+  height: calc(165px * var(--orb-scale));
+  bottom: 10%;
+  inset-inline-end: 16%;
+  background: radial-gradient(circle, var(--glow-light-1) 0%, transparent 70%);
+  animation: orbSweep2 calc(var(--glow-duration) * 0.96) ease-in-out infinite alternate;
+}
+
+.ambient-orb--10 {
+  width: calc(130px * var(--orb-scale));
+  height: calc(130px * var(--orb-scale));
+  top: 16%;
+  inset-inline-start: 48%;
+  background: radial-gradient(circle, var(--glow-light-2) 0%, transparent 70%);
+  animation: orbSweep1 calc(var(--glow-duration) * 1.08) ease-in-out infinite alternate;
+}
+
+/* Dark Mode: vivid moving Accent color orbs everywhere */
 html[data-theme="dark"] .ambient-orb {
-  filter: blur(84px);
-}
-
-html[data-theme="dark"] .ambient-orb--1,
-html[data-theme="dark"] .ambient-orb--2,
-html[data-theme="dark"] .ambient-orb--3,
-html[data-theme="dark"] .ambient-orb--4 {
   background: radial-gradient(circle, var(--accent) 0%, transparent 68%);
-  opacity: 0.34;
+  opacity: 0.42;
 }
 
-html[data-theme="dark"] .ambient-orb--2,
-html[data-theme="dark"] .ambient-orb--4 {
-  opacity: 0.28;
+html[data-theme="dark"] .ambient-orb--3,
+html[data-theme="dark"] .ambient-orb--5,
+html[data-theme="dark"] .ambient-orb--7,
+html[data-theme="dark"] .ambient-orb--10 {
+  opacity: 0.32;
 }
 
-html[data-theme="dark"][data-accent="mono"] .ambient-orb--1,
-html[data-theme="dark"][data-accent="mono"] .ambient-orb--2,
-html[data-theme="dark"][data-accent="mono"] .ambient-orb--3,
-html[data-theme="dark"][data-accent="mono"] .ambient-orb--4 {
-  opacity: 0.16;
+html[data-theme="dark"][data-accent="mono"] .ambient-orb {
+  opacity: 0.18;
 }
 
 html[data-motion="off"] .ambient-bg {
@@ -328,26 +388,26 @@ html[data-motion="off"] .ambient-orb {
 
 @keyframes orbSweep1 {
   0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(32vw, 24vh, 0) scale(1.16); }
-  100% { transform: translate3d(18vw, 48vh, 0) scale(0.95); }
+  50%  { transform: translate3d(20vw, 14vh, 0) scale(1.16); }
+  100% { transform: translate3d(10vw, 28vh, 0) scale(0.92); }
 }
 
 @keyframes orbSweep2 {
   0%   { transform: translate3d(0, 0, 0) scale(1.04); }
-  50%  { transform: translate3d(-34vw, 28vh, 0) scale(1.18); }
-  100% { transform: translate3d(-16vw, 52vh, 0) scale(0.94); }
+  50%  { transform: translate3d(-22vw, 18vh, 0) scale(1.18); }
+  100% { transform: translate3d(-10vw, 30vh, 0) scale(0.9); }
 }
 
 @keyframes orbSweep3 {
   0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(30vw, -26vh, 0) scale(1.15); }
-  100% { transform: translate3d(46vw, -12vh, 0) scale(0.96); }
+  50%  { transform: translate3d(18vw, -16vh, 0) scale(1.15); }
+  100% { transform: translate3d(28vw, -6vh, 0) scale(0.94); }
 }
 
 @keyframes orbSweep4 {
   0%   { transform: translate3d(0, 0, 0) scale(1.05); }
-  50%  { transform: translate3d(-30vw, -30vh, 0) scale(1.16); }
-  100% { transform: translate3d(-44vw, -14vh, 0) scale(0.95); }
+  50%  { transform: translate3d(-18vw, -18vh, 0) scale(1.16); }
+  100% { transform: translate3d(-26vw, -8vh, 0) scale(0.92); }
 }
 
 @media (prefers-reduced-motion: reduce) {
